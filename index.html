@@ -358,12 +358,12 @@
     </div>
   </section>
 
-  <!-- ==================== 6. لوحة إدارة البراند للأدمن فقط ==================== -->
+  <!-- ==================== 6. لوحة إدارة البراند للأدمن فقط (بدون أمثلة) ==================== -->
   <section id="adminView" class="hidden max-w-2xl mx-auto px-4 pt-5 space-y-6">
     <div class="espresso-card rounded-3xl p-5 flex justify-between items-center">
       <div>
         <span class="text-[10px] text-gold tracking-widest uppercase font-bold">JEE ADMIN STUDIO</span>
-        <h2 class="text-lg font-extrabold">إدارة المتجر بسهولة</h2>
+        <h2 class="text-lg font-extrabold">إدارة المتجر</h2>
       </div>
       <div id="admSeedBox">
         <button onclick="seedJeePerfumes()" class="btn-gold px-3.5 py-2 rounded-xl text-xs">تفعيل التعديل</button>
@@ -371,11 +371,11 @@
     </div>
 
     <div class="parchment-card rounded-3xl p-5 space-y-3 text-xs">
-      <h3 class="text-sm font-extrabold text-burgundy">1. إضافة عطر جديد للموقع</h3>
-      <input type="text" id="admPerfName" placeholder="اسم العطر (مثال: Sauvage Elixir)" class="parchment-input w-full p-3 rounded-xl font-bold">
+      <h3 class="text-sm font-extrabold text-burgundy">1. إضافة عطر جديد</h3>
+      <input type="text" id="admPerfName" placeholder="اسم العطر" class="parchment-input w-full p-3 rounded-xl font-bold">
       <div class="grid grid-cols-2 gap-2">
-        <input type="number" id="admPrice50" placeholder="سعر 50ml (مثال: 850)" class="parchment-input p-3 rounded-xl">
-        <input type="number" id="admPrice100" placeholder="سعر 100ml (مثال: 1400)" class="parchment-input p-3 rounded-xl">
+        <input type="number" id="admPrice50" placeholder="سعر 50ml" class="parchment-input p-3 rounded-xl">
+        <input type="number" id="admPrice100" placeholder="سعر 100ml" class="parchment-input p-3 rounded-xl">
       </div>
       <div class="grid grid-cols-3 gap-2">
         <select id="admGender" class="parchment-input p-2.5 rounded-xl font-bold">
@@ -397,22 +397,22 @@
 
       <p class="font-extrabold pt-1 text-burgundy">مكونات الهرم العطري الثلاثي ونسب البار:</p>
       <div class="grid grid-cols-3 gap-2">
-        <input type="text" id="admTopNotes" placeholder="الافتتاحية (ليمون، برغموت)" class="parchment-input col-span-2 p-2.5 rounded-xl">
+        <input type="text" id="admTopNotes" placeholder="نوتات الافتتاحية" class="parchment-input col-span-2 p-2.5 rounded-xl">
         <input type="number" id="admTopPct" value="30" placeholder="%" class="parchment-input p-2.5 rounded-xl text-center">
       </div>
       <div class="grid grid-cols-3 gap-2">
-        <input type="text" id="admHeartNotes" placeholder="قلب العطر (لافندر، ياسمين)" class="parchment-input col-span-2 p-2.5 rounded-xl">
+        <input type="text" id="admHeartNotes" placeholder="نوتات قلب العطر" class="parchment-input col-span-2 p-2.5 rounded-xl">
         <input type="number" id="admHeartPct" value="40" placeholder="%" class="parchment-input p-2.5 rounded-xl text-center">
       </div>
       <div class="grid grid-cols-3 gap-2">
-        <input type="text" id="admBaseNotes" placeholder="القاعدة (عود، فانيليا، عنبر)" class="parchment-input col-span-2 p-2.5 rounded-xl">
+        <input type="text" id="admBaseNotes" placeholder="نوتات القاعدة" class="parchment-input col-span-2 p-2.5 rounded-xl">
         <input type="number" id="admBasePct" value="30" placeholder="%" class="parchment-input p-2.5 rounded-xl text-center">
       </div>
 
       <div class="space-y-1.5 pt-1">
-        <label class="font-bold block">اختر صورة العطر من جهازك:</label>
+        <label class="font-bold block">صورة العطر:</label>
         <input type="file" id="admPerfImgFile" accept="image/*" class="parchment-input w-full p-2 rounded-xl">
-        <input type="text" id="admPerfImgUrl" placeholder="أو ضع رابط صورة مباشر (اختياري)" class="parchment-input w-full p-2.5 rounded-xl">
+        <input type="text" id="admPerfImgUrl" placeholder="أو رابط الصورة المباشر" class="parchment-input w-full p-2.5 rounded-xl">
       </div>
 
       <button id="admAddPerfBtn" onclick="adminAddPerfume()" class="btn-burgundy w-full py-3.5 rounded-2xl text-sm">
@@ -427,8 +427,8 @@
 
     <div class="parchment-card rounded-3xl p-5 space-y-3 text-xs">
       <h3 class="text-sm font-extrabold text-burgundy">2. رفع صور آراء وتجارب العملاء</h3>
-      <input type="text" id="admRevName" placeholder="اسم العميل (مثال: أحمد محمود)" class="parchment-input w-full p-2.5 rounded-xl">
-      <input type="text" id="admRevComment" placeholder="تعليق قصير تحت الصورة (اختياري)" class="parchment-input w-full p-2.5 rounded-xl">
+      <input type="text" id="admRevName" placeholder="اسم العميل" class="parchment-input w-full p-2.5 rounded-xl">
+      <input type="text" id="admRevComment" placeholder="التعليق" class="parchment-input w-full p-2.5 rounded-xl">
       <input type="file" id="admRevFile" accept="image/*" class="parchment-input w-full p-2 rounded-xl">
       <button id="admAddRevBtn" onclick="adminAddReviewPhoto()" class="btn-gold w-full py-3 rounded-xl text-xs">
         + نشر صورة التقييم
@@ -438,8 +438,8 @@
 
     <div class="parchment-card rounded-3xl p-5 space-y-3 text-xs">
       <h3 class="text-sm font-extrabold text-burgundy">3. إضافة فيديوهات التجارب والريفيوهات</h3>
-      <input type="text" id="admVidTitle" placeholder="عنوان الفيديو (مثال: تجربة عميل لـ Bleu de Chanel)" class="parchment-input w-full p-2.5 rounded-xl">
-      <input type="text" id="admVidUrl" placeholder="رابط الفيديو (YouTube / Shorts / رابط MP4 مباشر)" class="parchment-input w-full p-2.5 rounded-xl">
+      <input type="text" id="admVidTitle" placeholder="عنوان الفيديو" class="parchment-input w-full p-2.5 rounded-xl">
+      <input type="text" id="admVidUrl" placeholder="رابط الفيديو" class="parchment-input w-full p-2.5 rounded-xl">
       <button onclick="adminAddVideo()" class="btn-burgundy w-full py-3 rounded-xl text-xs">
         + نشر الفيديو في الموقع
       </button>
@@ -448,9 +448,9 @@
 
     <div class="parchment-card rounded-3xl p-5 space-y-3 text-xs">
       <h3 class="text-sm font-extrabold text-burgundy">4. تعديل العروض في الشريط العلوي</h3>
-      <input type="text" id="admOffer1" placeholder="العرض الأول (مثال: الشحن مجاني على أي أوردر)" class="parchment-input w-full p-2.5 rounded-xl">
-      <input type="text" id="admOffer2" placeholder="العرض الثاني (مثال: خصم 20% على باقات التوفير)" class="parchment-input w-full p-2.5 rounded-xl">
-      <input type="text" id="admOffer3" placeholder="العرض الثالث (اختياري)" class="parchment-input w-full p-2.5 rounded-xl">
+      <input type="text" id="admOffer1" placeholder="العرض الأول" class="parchment-input w-full p-2.5 rounded-xl">
+      <input type="text" id="admOffer2" placeholder="العرض الثاني" class="parchment-input w-full p-2.5 rounded-xl">
+      <input type="text" id="admOffer3" placeholder="العرض الثالث" class="parchment-input w-full p-2.5 rounded-xl">
       <button onclick="adminSaveOffers()" class="btn-gold w-full py-3 rounded-xl text-xs">
         حفظ وتحديث العروض
       </button>
@@ -478,7 +478,7 @@
         <h3 class="text-sm font-extrabold text-burgundy">ابحث عن عطرك المفضل</h3>
         <button onclick="document.getElementById('searchModal').classList.add('hidden')" class="font-bold">✕</button>
       </div>
-      <input type="text" id="quickSearchInput" oninput="runQuickSearch(this.value)" placeholder="اكتب اسم العطر أو المكون (مثال: عود، فانيليا، Bleu)..." class="parchment-input w-full p-3 rounded-xl text-xs">
+      <input type="text" id="quickSearchInput" oninput="runQuickSearch(this.value)" placeholder="ابحث باسم العطر أو المكون..." class="parchment-input w-full p-3 rounded-xl text-xs">
       <div id="quickSearchResults" class="space-y-2 max-h-64 overflow-y-auto"></div>
     </div>
   </div>
