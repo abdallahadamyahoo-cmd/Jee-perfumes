@@ -49,7 +49,7 @@ body.reduce-motion *::after {
   font-family: 'Montserrat', sans-serif;
 }
 
-/* كروت البردي الفاخرة (زي كارت السلايدر والقائمة الجانبية) */
+/* كروت البردي الفاخرة */
 .parchment-card {
   background-color: var(--bg-parchment);
   color: var(--text-dark);
@@ -173,45 +173,52 @@ body.reduce-motion *::after {
 [dir="ltr"] .drawer-panel.is-closed { transform: translateX(-100%); visibility: hidden; }
 .drawer-panel.is-open { transform: translateX(0); visibility: visible; }
 
-/* ==================== الأنيميشن الثلاثي للهرم العطري (3-Stage Scent Pyramid) ==================== */
-.scent-stage {
-  opacity: 0;
-  transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+/* ==================== مسرح الهرم العطري التفاعلي (Sticky Scroll-Scrubbing) ==================== */
+.pyramid-scroll-track {
+  position: relative;
+  height: 260vh; /* مساحة السكرول اللي بتعمل المقاومة والتدريج */
 }
 
-/* المرحلة 1: الافتتاحية (تنزل من فوق بنعومة) */
-.scent-stage-top {
-  transform: translateY(-28px) scale(0.96);
-}
-.scent-stage-top.in-view {
-  opacity: 1;
-  transform: translateY(0) scale(1);
-}
-
-/* المرحلة 2: قلب العطر (تتفتح في المنتصف) */
-.scent-stage-heart {
-  transform: scale(0.88);
-  transition-delay: 0.18s;
-}
-.scent-stage-heart.in-view {
-  opacity: 1;
-  transform: scale(1);
+.pyramid-sticky-stage {
+  position: sticky;
+  top: 76px;
+  height: calc(100vh - 155px);
+  min-height: 460px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
 }
 
-/* المرحلة 3: القاعدة (ترتكز بعمق من الأسفل) */
-.scent-stage-base {
-  transform: translateY(32px) scale(0.96);
-  transition-delay: 0.34s;
+.scent-layer-card {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  transition: transform 0.12s ease-out, opacity 0.12s ease-out, filter 0.12s ease-out;
+  will-change: transform, opacity;
+  pointer-events: none;
 }
-.scent-stage-base.in-view {
-  opacity: 1;
-  transform: translateY(0) scale(1);
+
+.scent-layer-card.is-active {
+  pointer-events: auto;
+}
+
+/* مؤشر المقاومة والتقدم الجانبي */
+.scent-step-dot {
+  transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.scent-step-dot.active {
+  background-color: var(--accent-gold);
+  box-shadow: 0 0 12px var(--accent-gold);
+  transform: scale(1.35);
 }
 
 /* بار نسب مكونات العطر المتحرك */
 .scent-bar-fill {
   width: 0%;
-  transition: width 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: width 0.25s ease-out;
 }
 
 /* إشعار Toast فخم */
