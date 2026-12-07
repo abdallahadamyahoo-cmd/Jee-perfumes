@@ -6,12 +6,11 @@ export function initJeeCMS(app, auth, defaultPerfumes, onDataUpdated) {
   let liveReviews = [];
   let liveVideos = [];
   let liveOffers = [
-    "اطلب دلوقتي 🚚 الشحن علينا.. على أي أوردر!",
-    "جودة هاي كوبي إسباني.. تجربة تستاهل!",
+    "اطلب دلوقتي - الشحن علينا على أي أوردر",
+    "جودة هاي كوبي إسباني.. تجربة تستاهل",
     "اطلب وإنت مطمّن • لو فيه مشكلة في الإزازة، بنبدّلهالك خلال 72 ساعة"
   ];
 
-  // 1. الاستماع اللحظي للعطور من Firestore
   onSnapshot(query(collection(db, "jee_perfumes"), orderBy("createdAt", "desc")), (snap) => {
     if (!snap.empty) {
       livePerfumes = snap.docs.map(d => ({ docId: d.id, ...d.data() }));
@@ -22,21 +21,18 @@ export function initJeeCMS(app, auth, defaultPerfumes, onDataUpdated) {
     renderAdminPerfumesList(livePerfumes);
   });
 
-  // 2. الاستماع اللحظي لصور آراء وتجارب العملاء
   onSnapshot(query(collection(db, "jee_reviews"), orderBy("createdAt", "desc")), (snap) => {
     liveReviews = snap.docs.map(d => ({ docId: d.id, ...d.data() }));
     onDataUpdated({ perfumes: livePerfumes, reviews: liveReviews, videos: liveVideos, offers: liveOffers });
     renderAdminReviewsList(liveReviews);
   });
 
-  // 3. الاستماع اللحظي لفيديوهات التجارب
   onSnapshot(query(collection(db, "jee_videos"), orderBy("createdAt", "desc")), (snap) => {
     liveVideos = snap.docs.map(d => ({ docId: d.id, ...d.data() }));
     onDataUpdated({ perfumes: livePerfumes, reviews: liveReviews, videos: liveVideos, offers: liveOffers });
     renderAdminVideosList(liveVideos);
   });
 
-  // 4. الاستماع اللحظي للعروض
   onSnapshot(doc(db, "jee_settings", "offers"), (docSnap) => {
     if (docSnap.exists() && Array.isArray(docSnap.data().list) && docSnap.data().list.length > 0) {
       liveOffers = docSnap.data().list;
@@ -44,7 +40,6 @@ export function initJeeCMS(app, auth, defaultPerfumes, onDataUpdated) {
     }
   });
 
-  // أداة ذكية لتحويل الصورة المختارة من الموبايل إلى رابط مضغوط خفيف يحفظ مباشرة بدون الحاجة لـ Firebase Storage مدفوع
   window.compressImageFile = (file, maxWidth = 700) => {
     return new Promise((resolve) => {
       if (!file) return resolve(null);
@@ -66,7 +61,6 @@ export function initJeeCMS(app, auth, defaultPerfumes, onDataUpdated) {
     });
   };
 
-  // ==================== ترحيل العطور الافتراضية أول مرة ====================
   window.seedJeePerfumes = async () => {
     if (!confirm("رفع العطور الافتراضية لقاعدة البيانات لتتمكن من تعديلها وإضافة غيرها؟")) return;
     for (const p of defaultPerfumes) {
@@ -75,10 +69,9 @@ export function initJeeCMS(app, auth, defaultPerfumes, onDataUpdated) {
         createdAt: serverTimestamp()
       });
     }
-    alert("تم تفعيل قاعدة بيانات العطور بنجاح ✨");
+    alert("تم تفعيل قاعدة بيانات العطور بنجاح");
   };
 
-  // ==================== إضافة عطر جديد بالمكونات الثلاثية ====================
   window.adminAddPerfume = async () => {
     const name = document.getElementById('admPerfName').value.trim();
     const price50 = parseFloat(document.getElementById('admPrice50').value);
@@ -137,7 +130,7 @@ export function initJeeCMS(app, auth, defaultPerfumes, onDataUpdated) {
         document.getElementById(id).value = '';
       });
       document.getElementById('admPerfImgFile').value = '';
-      alert(`تم نشر عطر "${name}" في المتجر بنجاح! 👑`);
+      alert(`تم نشر عطر "${name}" في المتجر بنجاح`);
     } catch (e) {
       alert("خطأ: " + e.message);
     } finally {
@@ -155,16 +148,15 @@ export function initJeeCMS(app, auth, defaultPerfumes, onDataUpdated) {
       "prices.100ml": p100,
       "prices.50ml": Math.round(p100 * 0.6)
     });
-    alert("تم تحديث السعر فوراً ✅");
+    alert("تم تحديث السعر فوراً");
   };
 
   window.adminDeletePerfume = async (docId, name) => {
     if (!confirm(`حذف عطر "${name}" نهائياً؟`)) return;
     await deleteDoc(doc(db, "jee_perfumes", docId));
-    alert("تم حذف العطر 🗑️");
+    alert("تم حذف العطر");
   };
 
-  // ==================== إضافة صورة رأي عميل ====================
   window.adminAddReviewPhoto = async () => {
     const clientName = document.getElementById('admRevName').value.trim() || "عميل JEE";
     const comment = document.getElementById('admRevComment').value.trim();
@@ -187,7 +179,7 @@ export function initJeeCMS(app, auth, defaultPerfumes, onDataUpdated) {
       document.getElementById('admRevName').value = '';
       document.getElementById('admRevComment').value = '';
       document.getElementById('admRevFile').value = '';
-      alert("تمت إضافة صورة تقييم العميل لمعرض الثقة 📸");
+      alert("تمت إضافة صورة تقييم العميل لمعرض الثقة");
     } catch (e) {
       alert("خطأ: " + e.message);
     } finally {
@@ -201,13 +193,11 @@ export function initJeeCMS(app, auth, defaultPerfumes, onDataUpdated) {
     await deleteDoc(doc(db, "jee_reviews", docId));
   };
 
-  // ==================== إضافة فيديو تجربة / ريفيو ====================
   window.adminAddVideo = async () => {
     const title = document.getElementById('admVidTitle').value.trim();
     const rawUrl = document.getElementById('admVidUrl').value.trim();
     if (!title || !rawUrl) return alert("يرجى كتابة عنوان الفيديو ووضع الرابط");
 
-    // تحويل روابط يوتيوب العادية أو Shorts إلى Embed تلقائياً
     let embedUrl = rawUrl;
     const ytMatch = rawUrl.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|shorts\/|embed\/))([a-zA-Z0-9_-]{11})/);
     if (ytMatch) {
@@ -223,7 +213,7 @@ export function initJeeCMS(app, auth, defaultPerfumes, onDataUpdated) {
 
     document.getElementById('admVidTitle').value = '';
     document.getElementById('admVidUrl').value = '';
-    alert("تم نشر فيديو التجربة بنجاح 🎬");
+    alert("تم نشر فيديو التجربة بنجاح");
   };
 
   window.adminDeleteVideo = async (docId) => {
@@ -231,7 +221,6 @@ export function initJeeCMS(app, auth, defaultPerfumes, onDataUpdated) {
     await deleteDoc(doc(db, "jee_videos", docId));
   };
 
-  // ==================== تحديث عروض الشريط العلوي ====================
   window.adminSaveOffers = async () => {
     const o1 = document.getElementById('admOffer1').value.trim();
     const o2 = document.getElementById('admOffer2').value.trim();
@@ -240,10 +229,9 @@ export function initJeeCMS(app, auth, defaultPerfumes, onDataUpdated) {
     if (list.length === 0) return alert("اكتب عرض واحد على الأقل");
 
     await setDoc(doc(db, "jee_settings", "offers"), { list }, { merge: true });
-    alert("تم تحديث عروض الموقع بنجاح 🔥");
+    alert("تم تحديث عروض الموقع بنجاح");
   };
 
-  // رسم القوائم جوه لوحة الأدمن
   function renderAdminPerfumesList(items) {
     const box = document.getElementById('admPerfumesList');
     if (!box) return;
@@ -288,7 +276,7 @@ export function initJeeCMS(app, auth, defaultPerfumes, onDataUpdated) {
     if (!box) return;
     box.innerHTML = videos.map(v => `
       <div class="parchment-subcard p-2.5 rounded-xl flex justify-between items-center text-xs">
-        <span class="font-bold truncate max-w-[200px]">🎬 ${v.title}</span>
+        <span class="font-bold truncate max-w-[200px]">${v.title}</span>
         <button onclick="adminDeleteVideo('${v.docId}')" class="bg-red-600 text-white px-2 py-1 rounded-lg text-[10px]">حذف</button>
       </div>
     `).join('');
