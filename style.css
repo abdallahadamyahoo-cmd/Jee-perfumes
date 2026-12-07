@@ -1,7 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Cinzel:wght@500;600;700;800&family=Montserrat:wght@400;500;600;700&display=swap');
 
 :root {
-  /* هوية JEE PERFUMES: الإسبريسو الملكي + البردي الكريمي + العنابي + الذهبي العتيق */
   --bg-espresso: #1E1510;
   --bg-espresso-light: #2B1E17;
   --bg-parchment: #F6F0E4;
@@ -31,7 +30,6 @@ body {
   overflow-x: hidden;
 }
 
-/* وضع تقليل الحركة (Reduce Motion Toggle من القائمة) */
 body.reduce-motion *,
 body.reduce-motion *::before,
 body.reduce-motion *::after {
@@ -49,7 +47,6 @@ body.reduce-motion *::after {
   font-family: 'Montserrat', sans-serif;
 }
 
-/* كروت البردي الفاخرة */
 .parchment-card {
   background-color: var(--bg-parchment);
   color: var(--text-dark);
@@ -63,7 +60,6 @@ body.reduce-motion *::after {
   border: 1px solid var(--border-dark);
 }
 
-/* كروت الإسبريسو الملكية */
 .espresso-card {
   background-color: var(--bg-espresso-light);
   color: var(--text-light);
@@ -71,7 +67,6 @@ body.reduce-motion *::after {
   box-shadow: 0 12px 30px -8px rgba(0, 0, 0, 0.5);
 }
 
-/* الهيدر الكبسولة العائم */
 .jee-pill-header {
   background: linear-gradient(180deg, rgba(43, 30, 23, 0.92) 0%, rgba(30, 21, 16, 0.95) 100%);
   border: 1px solid var(--border-gold);
@@ -79,7 +74,6 @@ body.reduce-motion *::after {
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
 }
 
-/* الشريط السفلي العائم (Bottom Floating Dock) */
 .jee-bottom-dock {
   background-color: rgba(246, 240, 228, 0.96);
   color: var(--text-dark);
@@ -88,7 +82,6 @@ body.reduce-motion *::after {
   box-shadow: 0 12px 35px rgba(0, 0, 0, 0.55);
 }
 
-/* الأزرار الملكية */
 .btn-burgundy {
   background-color: var(--accent-burgundy);
   color: #F6F0E4;
@@ -144,7 +137,6 @@ body.reduce-motion *::after {
 .text-gold { color: var(--accent-gold); }
 .text-burgundy { color: var(--accent-burgundy); }
 
-/* ==================== أنيميشن الـ 3 شرط المتحرك ==================== */
 .hamburger-box {
   width: 22px;
   height: 15px;
@@ -165,7 +157,6 @@ body.reduce-motion *::after {
 .hamburger-btn.is-open .hamburger-line:nth-child(2) { opacity: 0; transform: scaleX(0); }
 .hamburger-btn.is-open .hamburger-line:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
 
-/* القائمة الجانبية */
 .drawer-panel {
   transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.38s;
 }
@@ -173,10 +164,9 @@ body.reduce-motion *::after {
 [dir="ltr"] .drawer-panel.is-closed { transform: translateX(-100%); visibility: hidden; }
 .drawer-panel.is-open { transform: translateX(0); visibility: visible; }
 
-/* ==================== مسرح الهرم العطري التفاعلي (Sticky Scroll-Scrubbing) ==================== */
 .pyramid-scroll-track {
   position: relative;
-  height: 260vh; /* مساحة السكرول اللي بتعمل المقاومة والتدريج */
+  height: 260vh;
 }
 
 .pyramid-sticky-stage {
@@ -205,7 +195,6 @@ body.reduce-motion *::after {
   pointer-events: auto;
 }
 
-/* مؤشر المقاومة والتقدم الجانبي */
 .scent-step-dot {
   transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -215,13 +204,11 @@ body.reduce-motion *::after {
   transform: scale(1.35);
 }
 
-/* بار نسب مكونات العطر المتحرك */
 .scent-bar-fill {
   width: 0%;
   transition: width 0.25s ease-out;
 }
 
-/* إشعار Toast فخم */
 .jee-toast {
   position: fixed;
   top: 20px;
