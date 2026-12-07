@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JEE PERFUMES | De España a Tus Manos</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="min-h-screen pb-28 antialiased">
+
+  <!-- 1. شريط الإعلانات والعروض العلوي -->
+  <div class="bg-[#140D09] border-b border-[#C59B47]/25 px-3 py-2 flex items-center justify-between max-w-2xl mx-auto text-[11px] font-bold">
+    <button onclick="prevOffer()" class="text-[#C59B47] px-2">‹</button>
+    <p id="announcementText" class="text-center truncate px-2 text-[#F6F0E4]">اطلب دلوقتي 🚚 الشحن علينا.. على أي أوردر!</p>
+    <button onclick="nextOffer()" class="text-[#C59B47] px-2">›</button>
+  </div>
+
+  <!-- 2. الهيدر الكبسولة العائم (Floating Pill Header) -->
+  <header class="sticky top-2 z-40 px-3 pt-1">
+    <div class="jee-pill-header max-w-2xl mx-auto rounded-full px-5 py-2.5 flex items-center justify-between">
+      <button onclick="cycleLanguage()" id="langPillBtn" class="text-xs font-extrabold tracking-widest text-[#F6F0E4] hover:text-[#C59B47] w-10 text-start">
+        AR
+      </button>
+
+      <button onclick="switchPage('home')" class="flex items-center gap-2">
+        <img src="jee-logo.jpg" onerror="this.style.display='none'" alt="JEE" class="w-8 h-8 rounded-full object-cover border border-[#C59B47]/50" />
+        <div class="text-center leading-none">
+          <span class="font-luxury text-sm font-extrabold text-[#C59B47] block">JEE</span>
+          <span class="text-[8px] tracking-[0.25em] text-[#F6F0E4]/75 uppercase">PERFUMES</span>
+        </div>
+      </button>
+
+      <button id="hamburgerBtn" onclick="toggleDrawer()" aria-label="القائمة" class="hamburger-btn p-1.5 flex items-center justify-center">
+        <span class="hamburger-box">
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </span>
+      </button>
+    </div>
+  </header>
+
+  <!-- 3. القائمة الجانبية الشاملة (Drawer) -->
+  <div id="sideDrawerBackdrop" onclick="toggleDrawer()" class="hidden fixed inset-0 bg-black/75 backdrop-blur-sm z-40"></div>
+  <aside id="sideDrawer" class="drawer-panel is-closed fixed top-0 right-0 h-full w-80 max-w-[86vw] z-50 parchment-card p-5 overflow-y-auto flex flex-col justify-between">
+    <div class="space-y-5">
+      <!-- رأس القائمة -->
+      <div class="flex justify-between items-center pb-3 border-b border-black/10">
+        <div>
+          <span class="font-luxury text-base font-extrabold text-burgundy">JEE PERFUMES</span>
+          <span class="block text-[9px] tracking-[0.2em] opacity-65">DE ESPAÑA A TUS MANOS</span>
+        </div>
+        <button onclick="toggleDrawer()" class="w-8 h-8 rounded-full border border-black/15 flex items-center justify-center text-sm font-bold">✕</button>
+      </div>
+
+      <!-- الروابط الرئيسية -->
+      <nav class="space-y-1 text-sm font-bold">
+        <button onclick="switchPage('home'); toggleDrawer()" class="w-full text-start py-2.5 px-3 rounded-xl hover:bg-black/5 flex justify-between">
+          <span data-i18n="nav_home">الرئيسية</span><span>🏛️</span>
+        </button>
+        <button onclick="switchPage('quiz'); toggleDrawer()" class="w-full text-start py-2.5 px-3 rounded-xl hover:bg-black/5 flex justify-between">
+          <span>Scent Match • اعرف ذوقك</span><span>🎯</span>
+        </button>
+        <button onclick="switchPage('library'); toggleDrawer()" class="w-full text-start py-2.5 px-3 rounded-xl hover:bg-black/5 flex justify-between">
+          <span data-i18n="nav_library">مكتبتي العطرية</span><span>📚</span>
+        </button>
+        <button onclick="switchPage('club'); toggleDrawer()" class="w-full text-start py-2.5 px-3 rounded-xl hover:bg-black/5 flex justify-between">
+          <span data-i18n="nav_club">نادي ودوري جي</span><span>🏆</span>
+        </button>
+
+        <!-- تصنيفات حسب النوع -->
+        <p class="text-[11px] opacity-55 pt-3 px-3">حسب النوع</p>
+        <button onclick="filterAndGo('all'); toggleDrawer()" class="w-full text-start py-2 px-3 rounded-xl hover:bg-black/5">كل العطور</button>
+        <button onclick="filterAndGo('men'); toggleDrawer()" class="w-full text-start py-2 px-3 rounded-xl hover:bg-black/5">رجالي</button>
+        <button onclick="filterAndGo('women'); toggleDrawer()" class="w-full text-start py-2 px-3 rounded-xl hover:bg-black/5">حريمي</button>
+
+        <!-- تصنيفات حسب الموسم -->
+        <p class="text-[11px] opacity-55 pt-3 px-3">حسب الموسم</p>
+        <button onclick="filterAndGo('winter'); toggleDrawer()" class="w-full text-start py-2 px-3 rounded-xl hover:bg-black/5">شتوي</button>
+        <button onclick="filterAndGo('summer'); toggleDrawer()" class="w-full text-start py-2 px-3 rounded-xl hover:bg-black/5">صيفي</button>
+
+        <!-- مجموعات مختارة -->
+        <p class="text-[11px] opacity-55 pt-3 px-3">مجموعات مختارة</p>
+        <button onclick="filterAndGo('limited'); toggleDrawer()" class="w-full text-start py-2 px-3 rounded-xl hover:bg-black/5">إصدارات محدودة</button>
+        <button onclick="filterAndGo('bundles'); toggleDrawer()" class="w-full text-start py-2 px-3 rounded-xl hover:bg-black/5">باقات التوفير وبوكسات التجربة</button>
+
+        <!-- زر لوحة تحكم الأدمن (يظهر للأدمن فقط بعد تسجيل الدخول) -->
+        <button id="drawerAdminBtn" onclick="switchPage('admin'); toggleDrawer()" class="hidden w-full text-start py-3 px-3 mt-3 rounded-xl btn-burgundy flex justify-between items-center">
+          <span>لوحة إدارة البراند (Admin)</span><span>👑</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- أسفل القائمة: الحساب، اللغة، وتقليل الحركة -->
+    <div class="pt-4 mt-4 border-t border-black/10 space-y-3 text-xs">
+      <div class="flex items-center justify-between px-1">
+        <span class="font-bold opacity-75">اللغة:</span>
+        <div class="flex gap-2 font-extrabold">
+          <button onclick="setLanguage('ar')" class="underline">العربية</button>
+          <button onclick="setLanguage('en')" class="opacity-70 hover:opacity-100">English</button>
+          <button onclick="setLanguage('es')" class="opacity-70 hover:opacity-100">Español</button>
+        </div>
+      </div>
+
+      <label class="flex items-center justify-between px-1 cursor-pointer">
+        <span class="opacity-75 font-bold">عرض أهدى: حركة أقل</span>
+        <input type="checkbox" onchange="document.body.classList.toggle('reduce-motion', this.checked)" class="accent-[#5A0E19] w-4 h-4">
+      </label>
+
+      <div id="drawerGuestBox">
+        <button onclick="openLoginModal(); toggleDrawer()" class="btn-burgundy w-full py-2.5 rounded-xl text-xs">
+          تسجيل الدخول / حسابي 👤
+        </button>
+      </div>
+      <div id="drawerUserBox" class="hidden flex items-center justify-between bg-black/5 p-2.5 rounded-xl">
+        <span id="drawerUserEmail" class="font-bold truncate max-w-[160px]"></span>
+        <button onclick="logoutUser()" class="text-red-700 font-extrabold">خروج</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ==================== 1. الصفحة الرئيسية (HOME SHOWCASE) ==================== -->
+  <main id="homeView" class="max-w-2xl mx-auto px-4 pt-5 space-y-8">
+
+    <!-- قسم المنصة التفاعلية (النهارده حاطط إيه؟) -->
+    <section class="space-y-4">
+      <div class="text-end space-y-0.5">
+        <span class="text-xs text-gold font-bold" data-i18n="hero_sub">ترشيحاتنا</span>
+        <h1 class="text-2xl sm:text-3xl font-extrabold" data-i18n="hero_title">النهارده حاطط إيه؟</h1>
+      </div>
+
+      <!-- منصة زجاجة العطر -->
+      <div class="relative py-4 flex flex-col items-center justify-center">
+        <div class="w-48 h-48 sm:w-56 sm:h-56 rounded-3xl overflow-hidden border border-[#C59B47]/40 shadow-2xl bg-[#140D09] flex items-center justify-center cursor-pointer" onclick="openCurrentPerfumeDetails()">
+          <img id="showcaseImage" src="" alt="Perfume" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105" />
+        </div>
+        <h2 id="showcaseTitle" class="font-luxury text-xl sm:text-2xl font-bold mt-4 text-center text-[#F6F0E4]">Bleu de Chanel Parfum</h2>
+        <p id="showcaseCounter" class="text-[11px] tracking-[0.3em] text-gold mt-1 font-en">01 / 05</p>
+      </div>
+
+      <!-- كارت البردي الفاخر للتفاصيل والطلب الفوري -->
+      <div class="parchment-card rounded-3xl p-5 space-y-4">
+        <div class="flex items-center justify-between gap-2">
+          <!-- أسهم التنقل بين العطور -->
+          <div class="flex items-center gap-2">
+            <button onclick="prevPerfume()" class="w-9 h-9 rounded-full border border-black/15 flex items-center justify-center font-bold hover:bg-black/5">‹</button>
+            <button onclick="nextPerfume()" class="w-9 h-9 rounded-full border border-black/15 flex items-center justify-center font-bold hover:bg-black/5">›</button>
+            <button onclick="openCurrentPerfumeDetails()" title="تفاصيل الهرم العطري" class="px-3 h-9 rounded-full border border-black/15 text-[11px] font-extrabold hover:bg-black/5">
+              الهرم العطري ✨
+            </button>
+          </div>
+
+          <div class="text-end">
+            <p id="showcaseNotes" class="text-xs font-bold opacity-75">قشر ليمون • برغموت • لافندر</p>
+            <p class="text-xs font-extrabold mt-1">
+              <span id="showcaseRating" class="text-burgundy">★ 5.0</span>
+              <span class="mx-1.5 opacity-40">|</span>
+              <span id="showcasePrice" class="font-en text-sm">LE 1,400</span>
+              <span id="showcaseSizeLabel" class="text-[11px] opacity-65 font-en">100 ml</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- اختيار الحجم سريعاً -->
+        <div class="grid grid-cols-2 gap-2">
+          <button onclick="selectShowcaseSize('50ml')" id="sizeBtn50" class="py-2 rounded-xl text-xs font-extrabold border border-black/15 font-en">50 ml</button>
+          <button onclick="selectShowcaseSize('100ml')" id="sizeBtn100" class="py-2 rounded-xl text-xs font-extrabold btn-gold font-en">100 ml (الأكثر طلباً)</button>
+        </div>
+
+        <button onclick="addShowcaseToCart()" class="btn-burgundy w-full py-3.5 rounded-2xl text-sm shadow-md">
+          اختار الحجم واطلب 🛍️
+        </button>
+
+        <p class="text-[11px] text-center opacity-70 font-bold">
+          اطلب وإنت مطمّن • لو فيه مشكلة في الإزازة، بنبدّلهالك خلال 72 ساعة
+        </p>
+      </div>
+    </section>
+
+    <!-- قسم كل العطور (Catalog Grid) -->
+    <section id="catalogSection" class="space-y-4 pt-2">
+      <div class="flex justify-between items-center">
+        <h3 class="text-base font-extrabold text-gold">مجموعة عطور JEE</h3>
+        <select id="catalogFilterSelect" onchange="filterCatalog(this.value)" class="jee-input rounded-xl px-3 py-1.5 text-xs">
+          <option value="all">كل العطور</option>
+          <option value="men">رجالي</option>
+          <option value="women">حريمي</option>
+          <option value="winter">شتوي</option>
+          <option value="summer">صيفي</option>
+          <option value="limited">إصدارات محدودة</option>
+          <option value="bundles">باقات التوفير</option>
+        </select>
+      </div>
+      <div id="perfumesGrid" class="grid grid-cols-2 gap-3"></div>
+    </section>
+
+    <!-- قسم آراء وتجارب العملاء (صور يرفعها الأدمن) -->
+    <section id="reviewsGallerySection" class="space-y-3 pt-2">
+      <div class="flex justify-between items-center">
+        <h3 class="text-base font-extrabold text-gold">تجارب عملاء JEE 📸</h3>
+        <span class="text-[11px] opacity-65">آراء حقيقية</span>
+      </div>
+      <div id="publicReviewsGrid" class="flex gap-3 overflow-x-auto no-scrollbar pb-2">
+        <div class="espresso-card p-4 rounded-2xl min-w-[230px] text-xs space-y-1">
+          <p class="font-bold text-gold">★★★★★ ثبات وفوحان ممتاز</p>
+          <p class="opacity-80">"نفس ريحة الأوريجينال الإسباني بالظبط والتغليف فخم جداً"</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- قسم فيديوهات التجارب والريفيوهات -->
+    <section id="videosGallerySection" class="space-y-3 pt-2">
+      <div class="flex justify-between items-center">
+        <h3 class="text-base font-extrabold text-gold">فيديوهات وتجارب حية 🎬</h3>
+        <span class="text-[11px] opacity-65">De España a Tus Manos</span>
+      </div>
+      <div id="publicVideosGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+    </section>
+
+  </main>
+
+  <!-- ==================== 2. صفحة تفاصيل العطر بالأنيميشن الثلاثي وبار المكونات ==================== -->
+  <section id="perfumeDetailView" class="hidden max-w-2xl mx-auto px-4 pt-5 space-y-6">
+    <button onclick="switchPage('home')" class="btn-espresso-outline px-4 py-2 rounded-full text-xs font-bold">
+      → العودة للعطور
+    </button>
+
+    <!-- بطاقة العطر العلوية -->
+    <div class="espresso-card rounded-3xl p-5 flex flex-col sm:flex-row items-center gap-5">
+      <img id="detailImg" src="" class="w-40 h-40 rounded-2xl object-cover border border-[#C59B47]/40 shrink-0" />
+      <div class="space-y-2 text-center sm:text-start flex-1">
+        <span id="detailTag" class="text-[10px] uppercase tracking-widest text-gold font-bold">SPANISH EXTRAIT</span>
+        <h2 id="detailName" class="font-luxury text-xl font-extrabold"></h2>
+        <p id="detailPrice" class="text-base font-extrabold text-gold font-en"></p>
+        <div class="flex gap-2 pt-2 justify-center sm:justify-start">
+          <button onclick="addDetailPerfumeToCart('50ml')" class="btn-espresso-outline px-4 py-2 rounded-xl text-xs font-bold">اطلب 50ml</button>
+          <button onclick="addDetailPerfumeToCart('100ml')" class="btn-gold px-4 py-2 rounded-xl text-xs">اطلب 100ml</button>
+          <button onclick="saveToMyLibrary()" class="px-3 py-2 rounded-xl border border-[#C59B47]/40 text-xs" title="حفظ في مكتبتي">❤️</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- بار مكونات العطر ونسب الثبات والفوحان -->
+    <div class="parchment-card rounded-3xl p-5 space-y-4">
+      <h3 class="text-sm font-extrabold text-burgundy">تحليل تركيبة العطر والأداء 📊</h3>
+
+      <div class="space-y-3 text-xs font-bold">
+        <div>
+          <div class="flex justify-between mb-1"><span>نوتات الافتتاحية (Top)</span><span id="barTopPct" class="font-en">30%</span></div>
+          <div class="w-full h-2.5 bg-black/10 rounded-full overflow-hidden">
+            <div id="barTopFill" class="scent-bar-fill h-full bg-[#C59B47] rounded-full" data-width="30%"></div>
+          </div>
+        </div>
+        <div>
+          <div class="flex justify-between mb-1"><span>نوتات القلب (Heart)</span><span id="barHeartPct" class="font-en">40%</span></div>
+          <div class="w-full h-2.5 bg-black/10 rounded-full overflow-hidden">
+            <div id="barHeartFill" class="scent-bar-fill h-full bg-[#5A0E19] rounded-full" data-width="40%"></div>
+          </div>
+        </div>
+        <div>
+          <div class="flex justify-between mb-1"><span>نوتات القاعدة (Base)</span><span id="barBasePct" class="font-en">30%</span></div>
+          <div class="w-full h-2.5 bg-black/10 rounded-full overflow-hidden">
+            <div id="barBaseFill" class="scent-bar-fill h-full bg-[#1E1510] rounded-full" data-width="30%"></div>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3 pt-2 border-t border-black/10">
+          <div>
+            <div class="flex justify-between mb-1"><span>الثبات (Longevity)</span><span>92%</span></div>
+            <div class="w-full h-2 bg-black/10 rounded-full overflow-hidden">
+              <div class="scent-bar-fill h-full bg-emerald-700" data-width="92%"></div>
+            </div>
+          </div>
+          <div>
+            <div class="flex justify-between mb-1"><span>الفوحان (Sillage)</span><span>88%</span></div>
+            <div class="w-full h-2 bg-black/10 rounded-full overflow-hidden">
+              <div class="scent-bar-fill h-full bg-amber-600" data-width="88%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- الأنيميشن الثلاثي للهرم العطري (ينشط عند النزول بالسكرول) -->
+    <div class="space-y-4 py-2">
+      <div class="text-center space-y-1">
+        <span class="text-[10px] tracking-[0.25em] text-gold uppercase font-bold">OLFACTORY PYRAMID</span>
+        <h3 class="text-lg font-extrabold">رحلة العطر على بشرتك</h3>
+        <p class="text-xs opacity-70">انزل لأسفل لاكتشاف تدرج النوتات العطرية</p>
+      </div>
+
+      <!-- المرحلة 1: الافتتاحية -->
+      <div class="scent-stage scent-stage-top espresso-card rounded-3xl p-5 border-r-4 border-r-[#C59B47] space-y-1.5">
+        <div class="flex justify-between items-center">
+          <span class="text-xs font-extrabold text-gold">01 • الافتتاحية (Top Notes)</span>
+          <span class="text-[11px] opacity-65">أول 15 دقيقة</span>
+        </div>
+        <p id="pyramidTopNotes" class="text-base font-extrabold"></p>
+        <p class="text-xs opacity-75">الانطباع الأول المنعش اللي بيخطف الانتباه من أول رشة.</p>
+      </div>
+
+      <!-- المرحلة 2: قلب العطر -->
+      <div class="scent-stage scent-stage-heart espresso-card rounded-3xl p-5 border-r-4 border-r-[#9e2a3b] space-y-1.5">
+        <div class="flex justify-between items-center">
+          <span class="text-xs font-extrabold text-[#e87a8a]">02 • قلب العطر (Heart Notes)</span>
+          <span class="text-[11px] opacity-65">من ساعة إلى 4 ساعات</span>
+        </div>
+        <p id="pyramidHeartNotes" class="text-base font-extrabold"></p>
+        <p class="text-xs opacity-75">شخصية العطر الحقيقية وروحه المتوازنة اللي بتستقر مع حرارة الجسم.</p>
+      </div>
+
+      <!-- المرحلة 3: القاعدة -->
+      <div class="scent-stage scent-stage-base espresso-card rounded-3xl p-5 border-r-4 border-r-[#F6F0E4] space-y-1.5">
+        <div class="flex justify-between items-center">
+          <span class="text-xs font-extrabold text-[#F6F0E4]">03 • القاعدة العطرية (Base Notes)</span>
+          <span class="text-[11px] opacity-65">ثبات يدوم +12 ساعة</span>
+        </div>
+        <p id="pyramidBaseNotes" class="text-base font-extrabold"></p>
+        <p class="text-xs opacity-75">العمق الدافئ والأثر الملكي اللي بيفضل في المكان والملابس.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. صفحة SCENT MATCH (اعرف ذوقك) ==================== -->
+  <section id="quizView" class="hidden max-w-xl mx-auto px-4 pt-5 space-y-5">
+    <div class="espresso-card rounded-3xl p-6 text-center space-y-2">
+      <span class="text-[10px] tracking-[0.25em] text-gold font-bold">SCENT MATCH AI</span>
+      <h2 class="text-xl font-extrabold">اعرف ذوقك العطري في 10 ثواني 🎯</h2>
+      <p class="text-xs opacity-75">اختار الأجواء اللي بتحبها وهنرشحلك أنسب عطر من JEE</p>
+    </div>
+
+    <div class="parchment-card rounded-3xl p-5 space-y-4 text-xs">
+      <div>
+        <label class="font-extrabold block mb-1.5">1. بتدور على عطر لمين؟</label>
+        <select id="quizGender" class="parchment-input w-full p-3 rounded-xl font-bold">
+          <option value="men">رجالي</option>
+          <option value="women">حريمي</option>
+          <option value="all">للجنسين (Unisex)</option>
+        </select>
+      </div>
+      <div>
+        <label class="font-extrabold block mb-1.5">2. إمتى هتستخدمه أكتر؟</label>
+        <select id="quizSeason" class="parchment-input w-full p-3 rounded-xl font-bold">
+          <option value="summer">نهار وصيف وانتعاش</option>
+          <option value="winter">ليل وشتاء ومناسبات فخمة</option>
+        </select>
+      </div>
+      <button onclick="runScentMatch()" class="btn-burgundy w-full py-3.5 rounded-2xl text-sm">
+        اكتشف عطري المثالي ✨
+      </button>
+      <div id="quizResultBox" class="hidden pt-3 border-t border-black/10 text-center space-y-2"></div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. صفحة مكتبتي العطرية ==================== -->
+  <section id="libraryView" class="hidden max-w-xl mx-auto px-4 pt-5 space-y-4">
+    <h2 class="text-lg font-extrabold text-gold">مكتبتي العطرية 📚</h2>
+    <div id="myLibraryList" class="grid grid-cols-2 gap-3"></div>
+  </section>
+
+  <!-- ==================== 5. صفحة نادي ودوري جي ==================== -->
+  <section id="clubView" class="hidden max-w-xl mx-auto px-4 pt-5 space-y-4">
+    <div class="espresso-card rounded-3xl p-6 text-center space-y-2">
+      <span class="text-[10px] tracking-[0.25em] text-gold font-bold">JEE ROYAL CLUB</span>
+      <h2 class="text-xl font-extrabold">نادي ودوري جي 🏆</h2>
+      <p class="text-xs opacity-75">اجمع نقاط مع كل أوردر واستبدلها بعطور مجانية وعروض VIP</p>
+    </div>
+    <div class="parchment-card rounded-3xl p-5 text-center space-y-3">
+      <p class="text-xs font-bold opacity-75">رصيد نقاطك الحالي</p>
+      <p id="clubPointsDisplay" class="text-3xl font-extrabold text-burgundy font-en">0 PTS</p>
+      <button onclick="openLoginModal()" id="clubLoginCta" class="btn-gold px-6 py-2.5 rounded-xl text-xs">سجل دخول لتجميع النقاط</button>
+    </div>
+  </section>
+
+  <!-- ==================== 6. لوحة إدارة البراند للأدمن فقط (ADMIN STUDIO - NO CODE) ==================== -->
+  <section id="adminView" class="hidden max-w-2xl mx-auto px-4 pt-5 space-y-6">
+    <div class="espresso-card rounded-3xl p-5 flex justify-between items-center">
+      <div>
+        <span class="text-[10px] text-gold tracking-widest uppercase font-bold">JEE ADMIN STUDIO</span>
+        <h2 class="text-lg font-extrabold">إدارة المتجر بسهولة 👑</h2>
+      </div>
+      <div id="admSeedBox">
+        <button onclick="seedJeePerfumes()" class="btn-gold px-3.5 py-2 rounded-xl text-xs">تفعيل التعديل ⬆️</button>
+      </div>
+    </div>
+
+    <!-- مساحة 1: إضافة عطر جديد بالهرم الثلاثي وصورته -->
+    <div class="parchment-card rounded-3xl p-5 space-y-3 text-xs">
+      <h3 class="text-sm font-extrabold text-burgundy">1. إضافة عطر جديد للموقع ✨</h3>
+      <input type="text" id="admPerfName" placeholder="اسم العطر (مثال: Sauvage Elixir)" class="parchment-input w-full p-3 rounded-xl font-bold">
+      <div class="grid grid-cols-2 gap-2">
+        <input type="number" id="admPrice50" placeholder="سعر 50ml (مثال: 850)" class="parchment-input p-3 rounded-xl">
+        <input type="number" id="admPrice100" placeholder="سعر 100ml (مثال: 1400)" class="parchment-input p-3 rounded-xl">
+      </div>
+      <div class="grid grid-cols-3 gap-2">
+        <select id="admGender" class="parchment-input p-2.5 rounded-xl font-bold">
+          <option value="men">رجالي</option>
+          <option value="women">حريمي</option>
+          <option value="all">للجنسين</option>
+        </select>
+        <select id="admSeason" class="parchment-input p-2.5 rounded-xl font-bold">
+          <option value="summer">صيفي</option>
+          <option value="winter">شتوي</option>
+          <option value="all">كل الفصول</option>
+        </select>
+        <select id="admCollection" class="parchment-input p-2.5 rounded-xl font-bold">
+          <option value="standard">عادي</option>
+          <option value="limited">إصدار محدود</option>
+          <option value="bundles">باقة توفير</option>
+        </select>
+      </div>
+
+      <!-- مكونات الهرم الثلاثي ونسب البار -->
+      <p class="font-extrabold pt-1 text-burgundy">مكونات الهرم العطري الثلاثي ونسب البار:</p>
+      <div class="grid grid-cols-3 gap-2">
+        <input type="text" id="admTopNotes" placeholder="الافتتاحية (ليمون، برغموت)" class="parchment-input col-span-2 p-2.5 rounded-xl">
+        <input type="number" id="admTopPct" value="30" placeholder="%" class="parchment-input p-2.5 rounded-xl text-center">
+      </div>
+      <div class="grid grid-cols-3 gap-2">
+        <input type="text" id="admHeartNotes" placeholder="قلب العطر (لافندر، ياسمين)" class="parchment-input col-span-2 p-2.5 rounded-xl">
+        <input type="number" id="admHeartPct" value="40" placeholder="%" class="parchment-input p-2.5 rounded-xl text-center">
+      </div>
+      <div class="grid grid-cols-3 gap-2">
+        <input type="text" id="admBaseNotes" placeholder="القاعدة (عود، فانيليا، عنبر)" class="parchment-input col-span-2 p-2.5 rounded-xl">
+        <input type="number" id="admBasePct" value="30" placeholder="%" class="parchment-input p-2.5 rounded-xl text-center">
+      </div>
+
+      <!-- رفع صورة العطر من الموبايل أو وضع رابط -->
+      <div class="space-y-1.5 pt-1">
+        <label class="font-bold block">اختر صورة العطر من جهازك:</label>
+        <input type="file" id="admPerfImgFile" accept="image/*" class="parchment-input w-full p-2 rounded-xl">
+        <input type="text" id="admPerfImgUrl" placeholder="أو ضع رابط صورة مباشر (اختياري)" class="parchment-input w-full p-2.5 rounded-xl">
+      </div>
+
+      <button id="admAddPerfBtn" onclick="adminAddPerfume()" class="btn-burgundy w-full py-3.5 rounded-2xl text-sm">
+        + نشر العطر في المتجر
+      </button>
+
+      <!-- قائمة العطور الحالية للتعديل السريع -->
+      <div class="pt-3 border-t border-black/10 space-y-2">
+        <p class="font-extrabold">تعديل الأسعار أو حذف عطر:</p>
+        <div id="admPerfumesList" class="space-y-2"></div>
+      </div>
+    </div>
+
+    <!-- مساحة 2: إضافة صور آراء وتجارب العملاء -->
+    <div class="parchment-card rounded-3xl p-5 space-y-3 text-xs">
+      <h3 class="text-sm font-extrabold text-burgundy">2. رفع صور آراء وتجارب العملاء 📸</h3>
+      <input type="text" id="admRevName" placeholder="اسم العميل (مثال: أحمد محمود)" class="parchment-input w-full p-2.5 rounded-xl">
+      <input type="text" id="admRevComment" placeholder="تعليق قصير تحت الصورة (اختياري)" class="parchment-input w-full p-2.5 rounded-xl">
+      <input type="file" id="admRevFile" accept="image/*" class="parchment-input w-full p-2 rounded-xl">
+      <button id="admAddRevBtn" onclick="adminAddReviewPhoto()" class="btn-gold w-full py-3 rounded-xl text-xs">
+        + نشر صورة التقييم
+      </button>
+      <div id="admReviewsList" class="space-y-2 pt-2"></div>
+    </div>
+
+    <!-- مساحة 3: إضافة فيديوهات التجارب -->
+    <div class="parchment-card rounded-3xl p-5 space-y-3 text-xs">
+      <h3 class="text-sm font-extrabold text-burgundy">3. إضافة فيديوهات التجارب والريفيوهات 🎬</h3>
+      <input type="text" id="admVidTitle" placeholder="عنوان الفيديو (مثال: تجربة عميل لـ Bleu de Chanel)" class="parchment-input w-full p-2.5 rounded-xl">
+      <input type="text" id="admVidUrl" placeholder="رابط الفيديو (YouTube / Shorts / رابط MP4 مباشر)" class="parchment-input w-full p-2.5 rounded-xl">
+      <button onclick="adminAddVideo()" class="btn-burgundy w-full py-3 rounded-xl text-xs">
+        + نشر الفيديو في الموقع
+      </button>
+      <div id="admVideosList" class="space-y-2 pt-2"></div>
+    </div>
+
+    <!-- مساحة 4: تعديل العروض والشريط العلوي -->
+    <div class="parchment-card rounded-3xl p-5 space-y-3 text-xs">
+      <h3 class="text-sm font-extrabold text-burgundy">4. تعديل العروض في الشريط العلوي 🔥</h3>
+      <input type="text" id="admOffer1" placeholder="العرض الأول (مثال: الشحن مجاني على أي أوردر!)" class="parchment-input w-full p-2.5 rounded-xl">
+      <input type="text" id="admOffer2" placeholder="العرض الثاني (مثال: خصم 20% على باقات التوفير)" class="parchment-input w-full p-2.5 rounded-xl">
+      <input type="text" id="admOffer3" placeholder="العرض الثالث (اختياري)" class="parchment-input w-full p-2.5 rounded-xl">
+      <button onclick="adminSaveOffers()" class="btn-gold w-full py-3 rounded-xl text-xs">
+        حفظ وتحديث العروض
+      </button>
+    </div>
+  </section>
+
+  <!-- ==================== الشريط السفلي العائم (Bottom Floating Dock) ==================== -->
+  <nav class="fixed bottom-3 inset-x-3 z-40">
+    <div class="jee-bottom-dock max-w-xl mx-auto rounded-3xl px-4 py-2.5 flex justify-between items-center text-[11px] font-extrabold">
+      <button onclick="switchPage('home')" class="flex flex-col items-center gap-0.5 hover:text-burgundy">
+        <span class="text-base">🧴</span><span>العطور</span>
+      </button>
+      <button onclick="openSearchModal()" class="flex flex-col items-center gap-0.5 hover:text-burgundy">
+        <span class="text-base">🔍</span><span>بحث</span>
+      </button>
+      <button onclick="switchPage('quiz')" class="flex flex-col items-center gap-0.5 text-burgundy">
+        <span class="text-base">🎯</span><span>اعرف ذوقك</span>
+      </button>
+      <button onclick="switchPage('library')" class="flex flex-col items-center gap-0.5 hover:text-burgundy">
+        <span class="text-base">📚</span><span>مكتبتي</span>
+      </button>
+      <button onclick="openCartModal()" class="relative flex flex-col items-center gap-0.5 hover:text-burgundy">
+        <span class="text-base">🛍️</span><span>السلة</span>
+        <span id="dockCartBadge" class="hidden absolute -top-1 -right-2 bg-[#5A0E19] text-white text-[9px] w-4 h-4 rounded-full flex items-center justify-center font-en">0</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- نافذة البحث السريع -->
+  <div id="searchModal" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-start justify-center p-4 pt-16">
+    <div class="parchment-card w-full max-w-md rounded-3xl p-5 space-y-3">
+      <div class="flex justify-between items-center">
+        <h3 class="text-sm font-extrabold text-burgundy">ابحث عن عطرك المفضل 🔍</h3>
+        <button onclick="document.getElementById('searchModal').classList.add('hidden')" class="font-bold">✕</button>
+      </div>
+      <input type="text" id="quickSearchInput" oninput="runQuickSearch(this.value)" placeholder="اكتب اسم العطر أو المكون (مثال: عود، فانيليا، Bleu)..." class="parchment-input w-full p-3 rounded-xl text-xs">
+      <div id="quickSearchResults" class="space-y-2 max-h-64 overflow-y-auto"></div>
+    </div>
+  </div>
+
+  <!-- نافذة السلة وإتمام الطلب -->
+  <div id="cartModal" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="parchment-card w-full max-w-md rounded-3xl p-5 space-y-4">
+      <div class="flex justify-between items-center pb-2 border-b border-black/10">
+        <h3 class="text-base font-extrabold text-burgundy">سلة مشتريات JEE 🛍️</h3>
+        <button onclick="document.getElementById('cartModal').classList.add('hidden')" class="font-bold">✕</button>
+      </div>
+      <div id="cartItemsContainer" class="space-y-2 max-h-52 overflow-y-auto text-xs"></div>
+      <div class="space-y-2 pt-2 border-t border-black/10 text-xs">
+        <input type="text" id="orderCustName" placeholder="الاسم بالكامل" class="parchment-input w-full p-2.5 rounded-xl">
+        <input type="tel" id="orderCustPhone" placeholder="رقم الموبايل / واتساب" class="parchment-input w-full p-2.5 rounded-xl">
+        <input type="text" id="orderCustAddress" placeholder="المحافظة والعنوان بالتفصيل" class="parchment-input w-full p-2.5 rounded-xl">
+        <div class="flex justify-between font-extrabold text-sm pt-1">
+          <span>الإجمالي (شحن مجاني 🚚):</span>
+          <span id="cartTotalPrice" class="text-burgundy font-en">0 LE</span>
+        </div>
+        <button onclick="submitPerfumeOrder()" class="btn-burgundy w-full py-3.5 rounded-2xl text-sm">
+          تأكيد الأوردر الآن ✨
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة تسجيل الدخول -->
+  <div id="loginModal" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="parchment-card w-full max-w-sm rounded-3xl p-6 space-y-4">
+      <div class="flex justify-between items-center pb-2 border-b border-black/10">
+        <div>
+          <h3 class="text-base font-extrabold text-burgundy">حسابي في JEE</h3>
+          <p class="text-[11px] opacity-65">للعملاء وإدارة البراند</p>
+        </div>
+        <button onclick="document.getElementById('loginModal').classList.add('hidden')" class="font-bold">✕</button>
+      </div>
+      <input type="email" id="loginEmail" placeholder="البريد الإلكتروني" class="parchment-input w-full p-3 rounded-xl text-xs">
+      <input type="password" id="loginPass" placeholder="كلمة المرور" class="parchment-input w-full p-3 rounded-xl text-xs">
+      <button onclick="loginWithEmail()" class="btn-burgundy w-full py-3 rounded-xl text-xs">تسجيل الدخول</button>
+      <button onclick="loginWithGoogle()" class="btn-gold w-full py-2.5 rounded-xl text-xs">المتابعة بحساب Google</button>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT & FIREBASE ==================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { getAuth, signInWithEmailAndPassword, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { initJeeCMS } from "./jee-cms.js";
+
+    // ضع إعدادات مشروع Firebase الخاص بـ JEE Perfumes هنا
+    const firebaseConfig = {
+      apiKey: "AIzaSyA6XF8cHhJGdKNemebYNdQoJVMy3Ektphw",
+      authDomain: "smart-cafe-df364.firebaseapp.com",
+      projectId: "smart-cafe-df364",
+      storageBucket: "smart-cafe-df364.firebasestorage.app",
+      messagingSenderId: "831540197184",
+      appId: "1:831540197184:web:4095e4cc03b3fb01b2aca5"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const auth = getAuth(app);
+
+    // إيميلات الأدمن المصرح ليهم بإضافة العطور والصور والفيديوهات والعروض
+    const ADMIN_EMAILS = [
+      "abdallahadamyahoo@gmail.com",
+      "admin@jeeperfumes.com"
+    ];
+
+    // العطور الافتراضية لحد ما الأدمن يضيف عطوره
+    let PERFUMES = [
+      {
+        id: 1,
+        name: "Bleu de Chanel Parfum",
+        prices: { "50ml": 850, "100ml": 1400 },
+        gender: "men",
+        season: "all",
+        collectionTag: "standard",
+        rating: 5.0,
+        reviewsCount: 6,
+        image: "https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=600&q=80",
+        pyramid: {
+          top: { notes: "قشر ليمون • برغموت • نعناع منعش", pct: 30 },
+          heart: { notes: "لافندر • إبرة الراعي • أناناس", pct: 40 },
+          base: { notes: "خشب الأرز • خشب الصندل • عنبر", pct: 30 }
+        }
+      },
+      {
+        id: 2,
+        name: "Baccarat Rouge 540 Extrait",
+        prices: { "50ml": 950, "100ml": 1600 },
+        gender: "all",
+        season: "winter",
+        collectionTag: "limited",
+        rating: 5.0,
+        reviewsCount: 12,
+        image: "https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=600&q=80",
+        pyramid: {
+          top: { notes: "زعفران إسباني فاخر • لوز مر", pct: 25 },
+          heart: { notes: "ياسمين مصري • خشب الأرز", pct: 35 },
+          base: { notes: "عنبر الحوت • مسك أبيض • أخشاب دافئة", pct: 40 }
+        }
+      },
+      {
+        id: 3,
+        name: "Libre Intense YSL",
+        prices: { "50ml": 850, "100ml": 1400 },
+        gender: "women",
+        season: "winter",
+        collectionTag: "standard",
+        rating: 4.9,
+        reviewsCount: 9,
+        image: "https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&w=600&q=80",
+        pyramid: {
+          top: { notes: "ماندرين • برغموت • لافندر فرنسي", pct: 30 },
+          heart: { notes: "زهر البرتقال • ياسمين سامباك • أوركيد", pct: 40 },
+          base: { notes: "فانيليا مدغشقر • حبوب التونكا • عنبر", pct: 30 }
+        }
+      }
+    ];
+
+    let OFFERS = [
+      "اطلب دلوقتي 🚚 الشحن علينا.. على أي أوردر!",
+      "جودة هاي كوبي إسباني.. تجربة تستاهل!",
+      "اطلب وإنت مطمّن • لو فيه مشكلة في الإزازة، بنبدّلهالك خلال 72 ساعة"
+    ];
+
+    let offerIdx = 0;
+    let showcaseIdx = 0;
+    let selectedShowcaseSize = "100ml";
+    let activeDetailPerfume = PERFUMES[0];
+    let cart = [];
+    let library = JSON.parse(localStorage.getItem("jee_library") || "[]");
+    let currentLang = "ar";
+
+    // تشغيل CMS الأدمن والتحديث اللحظي
+    initJeeCMS(app, auth, PERFUMES, ({ perfumes, reviews, videos, offers }) => {
+      PERFUMES = perfumes;
+      OFFERS = offers;
+      if (showcaseIdx >= PERFUMES.length) showcaseIdx = 0;
+      renderShowcase();
+      renderCatalog("all");
+      renderPublicReviews(reviews);
+      renderPublicVideos(videos);
+    });
+
+    // شريط العروض
+    window.nextOffer = () => {
+      offerIdx = (offerIdx + 1) % OFFERS.length;
+      document.getElementById("announcementText").textContent = OFFERS[offerIdx];
+    };
+    window.prevOffer = () => {
+      offerIdx = (offerIdx - 1 + OFFERS.length) % OFFERS.length;
+      document.getElementById("announcementText").textContent = OFFERS[offerIdx];
+    };
+    setInterval(window.nextOffer, 4500);
+
+    // التنقل بين الصفحات
+    window.switchPage = (page) => {
+      if (page === "admin") {
+        const u = auth.currentUser;
+        if (!u || !ADMIN_EMAILS.includes(u.email.toLowerCase())) {
+          openLoginModal();
+          return;
+        }
+      }
+      ["homeView", "perfumeDetailView", "quizView", "libraryView", "clubView", "adminView"].forEach(id => {
+        document.getElementById(id).classList.add("hidden");
+      });
+      document.getElementById(`${page}View`).classList.remove("hidden");
+      if (page === "library") renderLibrary();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    // السلايدر التفاعلي الرئيسي
+    function renderShowcase() {
+      const p = PERFUMES[showcaseIdx];
+      if (!p) return;
+      document.getElementById("showcaseImage").src = p.image;
+      document.getElementById("showcaseTitle").textContent = p.name;
+      document.getElementById("showcaseCounter").textContent = `${String(showcaseIdx + 1).padStart(2, "0")} / ${String(PERFUMES.length).padStart(2, "0")}`;
+      document.getElementById("showcaseNotes").textContent = p.pyramid?.top?.notes || "";
+      document.getElementById("showcaseRating").textContent = `★ ${p.rating || "5.0"} (${p.reviewsCount || 5})`;
+      const price = p.prices?.[selectedShowcaseSize] || 1400;
+      document.getElementById("showcasePrice").textContent = `LE ${price.toLocaleString()}`;
+      document.getElementById("showcaseSizeLabel").textContent = selectedShowcaseSize;
+    }
+
+    window.nextPerfume = () => {
+      showcaseIdx = (showcaseIdx + 1) % PERFUMES.length;
+      renderShowcase();
+    };
+    window.prevPerfume = () => {
+      showcaseIdx = (showcaseIdx - 1 + PERFUMES.length) % PERFUMES.length;
+      renderShowcase();
+    };
+    window.selectShowcaseSize = (size) => {
+      selectedShowcaseSize = size;
+      document.getElementById("sizeBtn50").className = size === "50ml" ? "py-2 rounded-xl text-xs font-extrabold btn-gold font-en" : "py-2 rounded-xl text-xs font-extrabold border border-black/15 font-en";
+      document.getElementById("sizeBtn100").className = size === "100ml" ? "py-2 rounded-xl text-xs font-extrabold btn-gold font-en" : "py-2 rounded-xl text-xs font-extrabold border border-black/15 font-en";
+      renderShowcase();
+    };
+
+    window.addShowcaseToCart = () => {
+      const p = PERFUMES[showcaseIdx];
+      addToCart(p, selectedShowcaseSize);
+    };
+
+    // فتح صفحة تفاصيل العطر بالأنيميشن الثلاثي
+    window.openCurrentPerfumeDetails = () => openPerfumeDetails(PERFUMES[showcaseIdx]);
+    window.openPerfumeDetails = (p) => {
+      activeDetailPerfume = p;
+      document.getElementById("detailImg").src = p.image;
+      document.getElementById("detailName").textContent = p.name;
+      document.getElementById("detailPrice").textContent = `50ml: ${p.prices["50ml"]} LE  |  100ml: ${p.prices["100ml"]} LE`;
+
+      const top = p.pyramid?.top || { notes: "برغموت • ليمون", pct: 30 };
+      const heart = p.pyramid?.heart || { notes: "لافندر • ياسمين", pct: 40 };
+      const base = p.pyramid?.base || { notes: "عنبر • أخشاب", pct: 30 };
+
+      document.getElementById("pyramidTopNotes").textContent = top.notes;
+      document.getElementById("pyramidHeartNotes").textContent = heart.notes;
+      document.getElementById("pyramidBaseNotes").textContent = base.notes;
+
+      document.getElementById("barTopPct").textContent = `${top.pct}%`;
+      document.getElementById("barHeartPct").textContent = `${heart.pct}%`;
+      document.getElementById("barBasePct").textContent = `${base.pct}%`;
+
+      document.getElementById("barTopFill").setAttribute("data-width", `${top.pct}%`);
+      document.getElementById("barHeartFill").setAttribute("data-width", `${heart.pct}%`);
+      document.getElementById("barBaseFill").setAttribute("data-width", `${base.pct}%`);
+
+      switchPage("perfumeDetail");
+      setTimeout(() => window.triggerScentAnimations && window.triggerScentAnimations(), 80);
+    };
+
+    window.addDetailPerfumeToCart = (size) => addToCart(activeDetailPerfume, size);
+
+    // رسم شبكة العطور
+    window.filterAndGo = (cat) => {
+      switchPage("home");
+      document.getElementById("catalogFilterSelect").value = cat;
+      renderCatalog(cat);
+      document.getElementById("catalogSection").scrollIntoView({ behavior: "smooth" });
+    };
+    window.filterCatalog = (cat) => renderCatalog(cat);
+
+    function renderCatalog(cat) {
+      const filtered = cat === "all" ? PERFUMES : PERFUMES.filter(p => p.gender === cat || p.season === cat || p.collectionTag === cat);
+      const grid = document.getElementById("perfumesGrid");
+      grid.innerHTML = filtered.map((p, idx) => `
+        <div class="espresso-card rounded-2xl overflow-hidden flex flex-col justify-between">
+          <div onclick="openPerfumeByIndex(${PERFUMES.indexOf(p)})" class="cursor-pointer">
+            <img src="${p.image}" class="w-full h-36 object-cover" />
+            <div class="p-3 space-y-1">
+              <h4 class="font-luxury text-xs font-bold truncate">${p.name}</h4>
+              <p class="text-[10px] opacity-65 truncate">${p.pyramid?.top?.notes || ""}</p>
+              <p class="text-xs font-extrabold text-gold font-en pt-1">LE ${p.prices["100ml"]}</p>
+            </div>
+          </div>
+          <div class="px-3 pb-3">
+            <button onclick="quickAddByIndex(${PERFUMES.indexOf(p)})" class="btn-burgundy w-full py-2 rounded-xl text-[11px]">
+              أضف للسلة +
+            </button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    window.openPerfumeByIndex = (i) => openPerfumeDetails(PERFUMES[i]);
+    window.quickAddByIndex = (i) => addToCart(PERFUMES[i], "100ml");
+
+    // رسم معرض صور العملاء والفيديوهات
+    function renderPublicReviews(reviews) {
+      if (!reviews || reviews.length === 0) return;
+      document.getElementById("publicReviewsGrid").innerHTML = reviews.map(r => `
+        <div class="espresso-card rounded-2xl overflow-hidden min-w-[210px] max-w-[210px] shrink-0">
+          <img src="${r.image}" class="w-full h-44 object-cover" />
+          <div class="p-3 text-xs space-y-0.5">
+            <p class="font-extrabold text-gold">${r.clientName}</p>
+            <p class="text-[11px] opacity-75">${r.comment || "تجربة عميل JEE Perfumes"}</p>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderPublicVideos(videos) {
+      const grid = document.getElementById("publicVideosGrid");
+      if (!videos || videos.length === 0) {
+        grid.innerHTML = '<p class="text-xs opacity-60">سيتم إضافة فيديوهات التجارب قريباً 🎬</p>';
+        return;
+      }
+      grid.innerHTML = videos.map(v => `
+        <div class="espresso-card rounded-2xl overflow-hidden p-3 space-y-2">
+          ${v.isYoutube
+            ? `<iframe src="${v.url}" class="w-full h-48 rounded-xl" frameborder="0" allowfullscreen></iframe>`
+            : `<video src="${v.url}" controls class="w-full h-48 rounded-xl object-cover bg-black"></video>`
+          }
+          <p class="text-xs font-extrabold text-gold">${v.title}</p>
+        </div>
+      `).join("");
+    }
+
+    // السلة وإرسال الأوردر
+    function addToCart(p, size) {
+      const price = p.prices[size] || 1400;
+      cart.push({ name: p.name, size, price });
+      const badge = document.getElementById("dockCartBadge");
+      badge.textContent = cart.length;
+      badge.classList.remove("hidden");
+      alert(`تمت إضافة ${p.name} (${size}) للسلة 🛍️`);
+    }
+
+    window.openCartModal = () => {
+      const box = document.getElementById("cartItemsContainer");
+      let total = 0;
+      box.innerHTML = cart.length === 0
+        ? '<p class="text-center opacity-60 py-4">السلة فارغة حالياً</p>'
+        : cart.map((item, i) => {
+            total += item.price;
+            return `<div class="parchment-subcard p-2.5 rounded-xl flex justify-between items-center">
+              <span class="font-bold">${item.name} (${item.size})</span>
+              <div class="flex items-center gap-2">
+                <span class="font-en font-extrabold">${item.price} LE</span>
+                <button onclick="removeCartItem(${i})" class="text-red-700 font-bold">✕</button>
+              </div>
+            </div>`;
+          }).join("");
+      document.getElementById("cartTotalPrice").textContent = `${total.toLocaleString()} LE`;
+      document.getElementById("cartModal").classList.remove("hidden");
+    };
+
+    window.removeCartItem = (i) => {
+      cart.splice(i, 1);
+      document.getElementById("dockCartBadge").textContent = cart.length;
+      if (cart.length === 0) document.getElementById("dockCartBadge").classList.add("hidden");
+      openCartModal();
+    };
+
+    window.submitPerfumeOrder = async () => {
+      if (cart.length === 0) return alert("أضف عطر للسلة أولاً");
+      const name = document.getElementById("orderCustName").value.trim();
+      const phone = document.getElementById("orderCustPhone").value.trim();
+      const address = document.getElementById("orderCustAddress").value.trim();
+      if (!name || !phone || !address) return alert("يرجى إدخال الاسم ورقم الموبايل والعنوان");
+
+      const total = cart.reduce((s, i) => s + i.price, 0);
+      await addDoc(collection(db, "jee_orders"), {
+        customer: { name, phone, address },
+        items: cart,
+        total,
+        status: "pending",
+        createdAt: serverTimestamp()
+      });
+      cart = [];
+      document.getElementById("dockCartBadge").classList.add("hidden");
+      document.getElementById("cartModal").classList.add("hidden");
+      alert("تم استلام أوردرك بنجاح! فريق JEE هيتواصل معاك فوراً 👑");
+    };
+
+    // البحث السريع
+    window.openSearchModal = () => {
+      document.getElementById("searchModal").classList.remove("hidden");
+      runQuickSearch("");
+    };
+    window.runQuickSearch = (q) => {
+      const term = q.toLowerCase();
+      const matches = PERFUMES.filter(p => p.name.toLowerCase().includes(term) || (p.pyramid?.top?.notes || "").includes(term));
+      document.getElementById("quickSearchResults").innerHTML = matches.map(p => `
+        <div onclick="document.getElementById('searchModal').classList.add('hidden'); openPerfumeByIndex(${PERFUMES.indexOf(p)})" class="parchment-subcard p-2.5 rounded-xl flex justify-between items-center cursor-pointer text-xs">
+          <span class="font-bold">${p.name}</span>
+          <span class="text-burgundy font-en font-extrabold">LE ${p.prices["100ml"]}</span>
+        </div>
+      `).join("");
+    };
+
+    // كويز اعرف ذوقك
+    window.runScentMatch = () => {
+      const g = document.getElementById("quizGender").value;
+      const s = document.getElementById("quizSeason").value;
+      const match = PERFUMES.find(p => (p.gender === g || g === "all") && (p.season === s || p.season === "all")) || PERFUMES[0];
+      const box = document.getElementById("quizResultBox");
+      box.classList.remove("hidden");
+      box.innerHTML = `
+        <p class="font-extrabold text-burgundy">أنسب عطر لشخصيتك هو:</p>
+        <p class="font-luxury text-base font-extrabold">${match.name}</p>
+        <button onclick="openPerfumeByIndex(${PERFUMES.indexOf(match)})" class="btn-gold px-5 py-2 rounded-xl text-xs mt-1">استكشف الهرم العطري ✨</button>
+      `;
+    };
+
+    // مكتبتي العطرية
+    window.saveToMyLibrary = () => {
+      if (!library.some(x => x.name === activeDetailPerfume.name)) {
+        library.push(activeDetailPerfume);
+        localStorage.setItem("jee_library", JSON.stringify(library));
+      }
+      alert("تم حفظ العطر في مكتبتك العطرية ❤️");
+    };
+    function renderLibrary() {
+      const box = document.getElementById("myLibraryList");
+      box.innerHTML = library.length === 0
+        ? '<p class="col-span-2 text-xs opacity-65 text-center py-8">مكتبتك فارغة حالياً.. احفظ عطورك المفضلة بالضغط على ❤️</p>'
+        : library.map(p => `
+          <div class="espresso-card rounded-2xl p-3 space-y-2">
+            <img src="${p.image}" class="w-full h-32 object-cover rounded-xl" />
+            <p class="font-luxury text-xs font-bold truncate">${p.name}</p>
+          </div>
+        `).join("");
+    }
+
+    // تبديل اللغة (AR / EN / ES)
+    window.cycleLanguage = () => {
+      const order = ["ar", "en", "es"];
+      const next = order[(order.indexOf(currentLang) + 1) % order.length];
+      setLanguage(next);
+    };
+    window.setLanguage = (lang) => {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+      document.getElementById("langPillBtn").textContent = lang.toUpperCase();
+    };
+
+    // تسجيل الدخول وصلاحيات الأدمن
+    window.openLoginModal = () => document.getElementById("loginModal").classList.remove("hidden");
+    window.loginWithEmail = async () => {
+      try {
+        await signInWithEmailAndPassword(auth, document.getElementById("loginEmail").value, document.getElementById("loginPass").value);
+        document.getElementById("loginModal").classList.add("hidden");
+      } catch (e) { alert("تأكد من البريد وكلمة المرور"); }
+    };
+    window.loginWithGoogle = async () => {
+      try {
+        await signInWithPopup(auth, new GoogleAuthProvider());
+        document.getElementById("loginModal").classList.add("hidden");
+      } catch (e) { alert("فعّل Google Sign-In في Firebase"); }
+    };
+    window.logoutUser = () => signOut(auth);
+
+    onAuthStateChanged(auth, (user) => {
+      const isLoggedIn = Boolean(user);
+      document.getElementById("drawerGuestBox").classList.toggle("hidden", isLoggedIn);
+      document.getElementById("drawerUserBox").classList.toggle("hidden", !isLoggedIn);
+      if (user) {
+        document.getElementById("drawerUserEmail").textContent = user.email;
+        const isAdmin = ADMIN_EMAILS.includes(user.email.toLowerCase());
+        document.getElementById("drawerAdminBtn").classList.toggle("hidden", !isAdmin);
+      } else {
+        document.getElementById("drawerAdminBtn").classList.add("hidden");
+      }
+    });
+
+    renderShowcase();
+    renderCatalog("all");
+  </script>
+  <script src="app.js"></script>
+</body>
+</html>
