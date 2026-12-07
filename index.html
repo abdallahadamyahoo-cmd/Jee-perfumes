@@ -12,11 +12,11 @@
   <!-- 1. شريط الإعلانات والعروض العلوي -->
   <div class="bg-[#140D09] border-b border-[#C59B47]/25 px-3 py-2 flex items-center justify-between max-w-2xl mx-auto text-[11px] font-bold">
     <button onclick="prevOffer()" class="text-[#C59B47] px-2">‹</button>
-    <p id="announcementText" class="text-center truncate px-2 text-[#F6F0E4]">اطلب دلوقتي 🚚 الشحن علينا.. على أي أوردر!</p>
+    <p id="announcementText" class="text-center truncate px-2 text-[#F6F0E4]">اطلب دلوقتي - الشحن علينا على أي أوردر</p>
     <button onclick="nextOffer()" class="text-[#C59B47] px-2">›</button>
   </div>
 
-  <!-- 2. الهيدر الكبسولة العائم (Floating Pill Header) -->
+  <!-- 2. الهيدر الكبسولة العائم -->
   <header class="sticky top-2 z-40 px-3 pt-1">
     <div class="jee-pill-header max-w-2xl mx-auto rounded-full px-5 py-2.5 flex items-center justify-between">
       <button onclick="cycleLanguage()" id="langPillBtn" class="text-xs font-extrabold tracking-widest text-[#F6F0E4] hover:text-[#C59B47] w-10 text-start">
@@ -41,11 +41,10 @@
     </div>
   </header>
 
-  <!-- 3. القائمة الجانبية الشاملة (Drawer) -->
+  <!-- 3. القائمة الجانبية الشاملة -->
   <div id="sideDrawerBackdrop" onclick="toggleDrawer()" class="hidden fixed inset-0 bg-black/75 backdrop-blur-sm z-40"></div>
   <aside id="sideDrawer" class="drawer-panel is-closed fixed top-0 right-0 h-full w-80 max-w-[86vw] z-50 parchment-card p-5 overflow-y-auto flex flex-col justify-between">
     <div class="space-y-5">
-      <!-- رأس القائمة -->
       <div class="flex justify-between items-center pb-3 border-b border-black/10">
         <div>
           <span class="font-luxury text-base font-extrabold text-burgundy">JEE PERFUMES</span>
@@ -54,45 +53,39 @@
         <button onclick="toggleDrawer()" class="w-8 h-8 rounded-full border border-black/15 flex items-center justify-center text-sm font-bold">✕</button>
       </div>
 
-      <!-- الروابط الرئيسية -->
       <nav class="space-y-1 text-sm font-bold">
         <button onclick="switchPage('home'); toggleDrawer()" class="w-full text-start py-2.5 px-3 rounded-xl hover:bg-black/5 flex justify-between">
-          <span data-i18n="nav_home">الرئيسية</span><span>🏛️</span>
+          <span data-i18n="nav_home">الرئيسية</span>
         </button>
         <button onclick="switchPage('quiz'); toggleDrawer()" class="w-full text-start py-2.5 px-3 rounded-xl hover:bg-black/5 flex justify-between">
-          <span>Scent Match • اعرف ذوقك</span><span>🎯</span>
+          <span>Scent Match • اعرف ذوقك</span>
         </button>
         <button onclick="switchPage('library'); toggleDrawer()" class="w-full text-start py-2.5 px-3 rounded-xl hover:bg-black/5 flex justify-between">
-          <span data-i18n="nav_library">مكتبتي العطرية</span><span>📚</span>
+          <span data-i18n="nav_library">مكتبتي العطرية</span>
         </button>
         <button onclick="switchPage('club'); toggleDrawer()" class="w-full text-start py-2.5 px-3 rounded-xl hover:bg-black/5 flex justify-between">
-          <span data-i18n="nav_club">نادي ودوري جي</span><span>🏆</span>
+          <span data-i18n="nav_club">نادي ودوري جي</span>
         </button>
 
-        <!-- تصنيفات حسب النوع -->
         <p class="text-[11px] opacity-55 pt-3 px-3">حسب النوع</p>
         <button onclick="filterAndGo('all'); toggleDrawer()" class="w-full text-start py-2 px-3 rounded-xl hover:bg-black/5">كل العطور</button>
         <button onclick="filterAndGo('men'); toggleDrawer()" class="w-full text-start py-2 px-3 rounded-xl hover:bg-black/5">رجالي</button>
         <button onclick="filterAndGo('women'); toggleDrawer()" class="w-full text-start py-2 px-3 rounded-xl hover:bg-black/5">حريمي</button>
 
-        <!-- تصنيفات حسب الموسم -->
         <p class="text-[11px] opacity-55 pt-3 px-3">حسب الموسم</p>
         <button onclick="filterAndGo('winter'); toggleDrawer()" class="w-full text-start py-2 px-3 rounded-xl hover:bg-black/5">شتوي</button>
         <button onclick="filterAndGo('summer'); toggleDrawer()" class="w-full text-start py-2 px-3 rounded-xl hover:bg-black/5">صيفي</button>
 
-        <!-- مجموعات مختارة -->
         <p class="text-[11px] opacity-55 pt-3 px-3">مجموعات مختارة</p>
         <button onclick="filterAndGo('limited'); toggleDrawer()" class="w-full text-start py-2 px-3 rounded-xl hover:bg-black/5">إصدارات محدودة</button>
         <button onclick="filterAndGo('bundles'); toggleDrawer()" class="w-full text-start py-2 px-3 rounded-xl hover:bg-black/5">باقات التوفير وبوكسات التجربة</button>
 
-        <!-- زر لوحة تحكم الأدمن (يظهر للأدمن فقط بعد تسجيل الدخول) -->
         <button id="drawerAdminBtn" onclick="switchPage('admin'); toggleDrawer()" class="hidden w-full text-start py-3 px-3 mt-3 rounded-xl btn-burgundy flex justify-between items-center">
-          <span>لوحة إدارة البراند (Admin)</span><span>👑</span>
+          <span>لوحة إدارة البراند (Admin)</span>
         </button>
       </nav>
     </div>
 
-    <!-- أسفل القائمة: الحساب، اللغة، وتقليل الحركة -->
     <div class="pt-4 mt-4 border-t border-black/10 space-y-3 text-xs">
       <div class="flex items-center justify-between px-1">
         <span class="font-bold opacity-75">اللغة:</span>
@@ -110,7 +103,7 @@
 
       <div id="drawerGuestBox">
         <button onclick="openLoginModal(); toggleDrawer()" class="btn-burgundy w-full py-2.5 rounded-xl text-xs">
-          تسجيل الدخول / حسابي 👤
+          تسجيل الدخول / حسابي
         </button>
       </div>
       <div id="drawerUserBox" class="hidden flex items-center justify-between bg-black/5 p-2.5 rounded-xl">
@@ -120,34 +113,30 @@
     </div>
   </aside>
 
-  <!-- ==================== 1. الصفحة الرئيسية (HOME SHOWCASE) ==================== -->
+  <!-- ==================== 1. الصفحة الرئيسية ==================== -->
   <main id="homeView" class="max-w-2xl mx-auto px-4 pt-5 space-y-8">
 
-    <!-- قسم المنصة التفاعلية (النهارده حاطط إيه؟) -->
     <section class="space-y-4">
       <div class="text-end space-y-0.5">
         <span class="text-xs text-gold font-bold" data-i18n="hero_sub">ترشيحاتنا</span>
         <h1 class="text-2xl sm:text-3xl font-extrabold" data-i18n="hero_title">النهارده حاطط إيه؟</h1>
       </div>
 
-      <!-- منصة زجاجة العطر -->
       <div class="relative py-4 flex flex-col items-center justify-center">
         <div class="w-48 h-48 sm:w-56 sm:h-56 rounded-3xl overflow-hidden border border-[#C59B47]/40 shadow-2xl bg-[#140D09] flex items-center justify-center cursor-pointer" onclick="openCurrentPerfumeDetails()">
           <img id="showcaseImage" src="" alt="Perfume" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105" />
         </div>
         <h2 id="showcaseTitle" class="font-luxury text-xl sm:text-2xl font-bold mt-4 text-center text-[#F6F0E4]">Bleu de Chanel Parfum</h2>
-        <p id="showcaseCounter" class="text-[11px] tracking-[0.3em] text-gold mt-1 font-en">01 / 05</p>
+        <p id="showcaseCounter" class="text-[11px] tracking-[0.3em] text-gold mt-1 font-en">01 / 03</p>
       </div>
 
-      <!-- كارت البردي الفاخر للتفاصيل والطلب الفوري -->
       <div class="parchment-card rounded-3xl p-5 space-y-4">
         <div class="flex items-center justify-between gap-2">
-          <!-- أسهم التنقل بين العطور -->
           <div class="flex items-center gap-2">
             <button onclick="prevPerfume()" class="w-9 h-9 rounded-full border border-black/15 flex items-center justify-center font-bold hover:bg-black/5">‹</button>
             <button onclick="nextPerfume()" class="w-9 h-9 rounded-full border border-black/15 flex items-center justify-center font-bold hover:bg-black/5">›</button>
             <button onclick="openCurrentPerfumeDetails()" title="تفاصيل الهرم العطري" class="px-3 h-9 rounded-full border border-black/15 text-[11px] font-extrabold hover:bg-black/5">
-              الهرم العطري ✨
+              الهرم العطري
             </button>
           </div>
 
@@ -162,14 +151,13 @@
           </div>
         </div>
 
-        <!-- اختيار الحجم سريعاً -->
         <div class="grid grid-cols-2 gap-2">
           <button onclick="selectShowcaseSize('50ml')" id="sizeBtn50" class="py-2 rounded-xl text-xs font-extrabold border border-black/15 font-en">50 ml</button>
           <button onclick="selectShowcaseSize('100ml')" id="sizeBtn100" class="py-2 rounded-xl text-xs font-extrabold btn-gold font-en">100 ml (الأكثر طلباً)</button>
         </div>
 
         <button onclick="addShowcaseToCart()" class="btn-burgundy w-full py-3.5 rounded-2xl text-sm shadow-md">
-          اختار الحجم واطلب 🛍️
+          اختار الحجم واطلب
         </button>
 
         <p class="text-[11px] text-center opacity-70 font-bold">
@@ -178,7 +166,6 @@
       </div>
     </section>
 
-    <!-- قسم كل العطور (Catalog Grid) -->
     <section id="catalogSection" class="space-y-4 pt-2">
       <div class="flex justify-between items-center">
         <h3 class="text-base font-extrabold text-gold">مجموعة عطور JEE</h3>
@@ -195,10 +182,9 @@
       <div id="perfumesGrid" class="grid grid-cols-2 gap-3"></div>
     </section>
 
-    <!-- قسم آراء وتجارب العملاء (صور يرفعها الأدمن) -->
     <section id="reviewsGallerySection" class="space-y-3 pt-2">
       <div class="flex justify-between items-center">
-        <h3 class="text-base font-extrabold text-gold">تجارب عملاء JEE 📸</h3>
+        <h3 class="text-base font-extrabold text-gold">تجارب عملاء JEE</h3>
         <span class="text-[11px] opacity-65">آراء حقيقية</span>
       </div>
       <div id="publicReviewsGrid" class="flex gap-3 overflow-x-auto no-scrollbar pb-2">
@@ -209,10 +195,9 @@
       </div>
     </section>
 
-    <!-- قسم فيديوهات التجارب والريفيوهات -->
     <section id="videosGallerySection" class="space-y-3 pt-2">
       <div class="flex justify-between items-center">
-        <h3 class="text-base font-extrabold text-gold">فيديوهات وتجارب حية 🎬</h3>
+        <h3 class="text-base font-extrabold text-gold">فيديوهات وتجارب حية</h3>
         <span class="text-[11px] opacity-65">De España a Tus Manos</span>
       </div>
       <div id="publicVideosGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
@@ -226,7 +211,6 @@
       → العودة للعطور
     </button>
 
-    <!-- بطاقة العطر العلوية -->
     <div class="espresso-card rounded-3xl p-5 flex flex-col sm:flex-row items-center gap-5">
       <img id="detailImg" src="" class="w-40 h-40 rounded-2xl object-cover border border-[#C59B47]/40 shrink-0" />
       <div class="space-y-2 text-center sm:text-start flex-1">
@@ -236,16 +220,14 @@
         <div class="flex gap-2 pt-2 justify-center sm:justify-start">
           <button onclick="addDetailPerfumeToCart('50ml')" class="btn-espresso-outline px-4 py-2 rounded-xl text-xs font-bold">اطلب 50ml</button>
           <button onclick="addDetailPerfumeToCart('100ml')" class="btn-gold px-4 py-2 rounded-xl text-xs">اطلب 100ml</button>
-          <button onclick="saveToMyLibrary()" class="px-3 py-2 rounded-xl border border-[#C59B47]/40 text-xs" title="حفظ في مكتبتي">❤️</button>
+          <button onclick="saveToMyLibrary()" class="px-3 py-2 rounded-xl border border-[#C59B47]/40 text-xs" title="حفظ في مكتبتي">حفظ</button>
         </div>
       </div>
     </div>
 
-    <!-- المسرح التفاعلي للهرم العطري بالمقاومة (Sticky Scroll-Scrubbing Stage) -->
     <div id="pyramidScrollTrack" class="pyramid-scroll-track">
       <div class="pyramid-sticky-stage espresso-card rounded-3xl p-5 border border-[#C59B47]/40">
         
-        <!-- شريط التقدم والمقاومة العلوي -->
         <div class="space-y-2 z-10">
           <div class="flex justify-between items-center text-[11px] font-extrabold">
             <span id="pyramidStepLabel" class="text-gold">01 / 03 • الافتتاحية (Top Notes)</span>
@@ -260,37 +242,32 @@
           </div>
         </div>
 
-        <!-- منطقة الطبقات المتداخلة (تتبدل بالمقاومة مع السكرول) -->
         <div class="relative flex-1 my-3">
           
-          <!-- الطبقة 1: الافتتاحية -->
           <div id="stageCardTop" class="scent-layer-card is-active text-center px-3 space-y-3">
-            <div class="w-14 h-14 mx-auto rounded-full bg-[#C59B47]/15 border border-[#C59B47] flex items-center justify-center text-2xl">✨</div>
+            <div class="w-12 h-12 mx-auto rounded-full bg-[#C59B47]/15 border border-[#C59B47] flex items-center justify-center text-sm font-extrabold text-gold font-en">01</div>
             <span class="text-[10px] tracking-[0.25em] text-gold uppercase font-bold block">TOP NOTES • أول 15 دقيقة</span>
             <h3 id="pyramidTopNotes" class="text-xl sm:text-2xl font-extrabold text-[#F6F0E4]"></h3>
             <p class="text-xs opacity-75 max-w-xs mx-auto leading-relaxed">
-              الانطباع الأول المنعش اللي بيخطف الانتباه من أول رشة.. اسحب لأسفل لاكتشاف قلب العطر ↓
+              الانطباع الأول المنعش اللي بيخطف الانتباه من أول رشة.. اسحب لأسفل لاكتشاف قلب العطر
             </p>
           </div>
 
-          <!-- الطبقة 2: قلب العطر -->
           <div id="stageCardHeart" class="scent-layer-card text-center px-3 space-y-3" style="opacity: 0;">
-            <div class="w-14 h-14 mx-auto rounded-full bg-[#5A0E19]/40 border border-[#e87a8a] flex items-center justify-center text-2xl">🌹</div>
+            <div class="w-12 h-12 mx-auto rounded-full bg-[#5A0E19]/40 border border-[#e87a8a] flex items-center justify-center text-sm font-extrabold text-[#e87a8a] font-en">02</div>
             <span class="text-[10px] tracking-[0.25em] text-[#e87a8a] uppercase font-bold block">HEART NOTES • من ساعة لـ 4 ساعات</span>
             <h3 id="pyramidHeartNotes" class="text-xl sm:text-2xl font-extrabold text-[#F6F0E4]"></h3>
             <p class="text-xs opacity-75 max-w-xs mx-auto leading-relaxed">
-              شخصية العطر الحقيقية وروحه المتوازنة اللي بتتفاعل مع حرارة بشرتك.. كمل نزول للقاعدة ↓
+              شخصية العطر الحقيقية وروحه المتوازنة اللي بتتفاعل مع حرارة بشرتك.. كمل نزول للقاعدة
             </p>
           </div>
 
-          <!-- الطبقة 3: القاعدة + بار المكونات -->
           <div id="stageCardBase" class="scent-layer-card px-2 space-y-3" style="opacity: 0;">
             <div class="text-center space-y-1">
               <span class="text-[10px] tracking-[0.25em] text-gold uppercase font-bold">BASE NOTES • ثبات +12 ساعة</span>
               <h3 id="pyramidBaseNotes" class="text-lg sm:text-xl font-extrabold text-[#F6F0E4]"></h3>
             </div>
 
-            <!-- بارات التركيبة والثبات -->
             <div class="parchment-card rounded-2xl p-4 space-y-2.5 text-[11px] font-extrabold">
               <div>
                 <div class="flex justify-between mb-1"><span>الافتتاحية (Top)</span><span id="barTopPct" class="font-en">30%</span></div>
@@ -325,16 +302,16 @@
 
         </div>
 
-        <p class="text-[10px] text-center opacity-55 z-10">اسحب لأسفل ببطء لتجربة تدرج النوتات العطرية ↕️</p>
+        <p class="text-[10px] text-center opacity-55 z-10">اسحب لأسفل ببطء لتجربة تدرج النوتات العطرية</p>
       </div>
     </div>
   </section>
 
-  <!-- ==================== 3. صفحة SCENT MATCH (اعرف ذوقك) ==================== -->
+  <!-- ==================== 3. صفحة SCENT MATCH ==================== -->
   <section id="quizView" class="hidden max-w-xl mx-auto px-4 pt-5 space-y-5">
     <div class="espresso-card rounded-3xl p-6 text-center space-y-2">
       <span class="text-[10px] tracking-[0.25em] text-gold font-bold">SCENT MATCH AI</span>
-      <h2 class="text-xl font-extrabold">اعرف ذوقك العطري في 10 ثواني 🎯</h2>
+      <h2 class="text-xl font-extrabold">اعرف ذوقك العطري في 10 ثواني</h2>
       <p class="text-xs opacity-75">اختار الأجواء اللي بتحبها وهنرشحلك أنسب عطر من JEE</p>
     </div>
 
@@ -355,7 +332,7 @@
         </select>
       </div>
       <button onclick="runScentMatch()" class="btn-burgundy w-full py-3.5 rounded-2xl text-sm">
-        اكتشف عطري المثالي ✨
+        اكتشف عطري المثالي
       </button>
       <div id="quizResultBox" class="hidden pt-3 border-t border-black/10 text-center space-y-2"></div>
     </div>
@@ -363,7 +340,7 @@
 
   <!-- ==================== 4. صفحة مكتبتي العطرية ==================== -->
   <section id="libraryView" class="hidden max-w-xl mx-auto px-4 pt-5 space-y-4">
-    <h2 class="text-lg font-extrabold text-gold">مكتبتي العطرية 📚</h2>
+    <h2 class="text-lg font-extrabold text-gold">مكتبتي العطرية</h2>
     <div id="myLibraryList" class="grid grid-cols-2 gap-3"></div>
   </section>
 
@@ -371,7 +348,7 @@
   <section id="clubView" class="hidden max-w-xl mx-auto px-4 pt-5 space-y-4">
     <div class="espresso-card rounded-3xl p-6 text-center space-y-2">
       <span class="text-[10px] tracking-[0.25em] text-gold font-bold">JEE ROYAL CLUB</span>
-      <h2 class="text-xl font-extrabold">نادي ودوري جي 🏆</h2>
+      <h2 class="text-xl font-extrabold">نادي ودوري جي</h2>
       <p class="text-xs opacity-75">اجمع نقاط مع كل أوردر واستبدلها بعطور مجانية وعروض VIP</p>
     </div>
     <div class="parchment-card rounded-3xl p-5 text-center space-y-3">
@@ -381,21 +358,20 @@
     </div>
   </section>
 
-  <!-- ==================== 6. لوحة إدارة البراند للأدمن فقط (ADMIN STUDIO - NO CODE) ==================== -->
+  <!-- ==================== 6. لوحة إدارة البراند للأدمن فقط ==================== -->
   <section id="adminView" class="hidden max-w-2xl mx-auto px-4 pt-5 space-y-6">
     <div class="espresso-card rounded-3xl p-5 flex justify-between items-center">
       <div>
         <span class="text-[10px] text-gold tracking-widest uppercase font-bold">JEE ADMIN STUDIO</span>
-        <h2 class="text-lg font-extrabold">إدارة المتجر بسهولة 👑</h2>
+        <h2 class="text-lg font-extrabold">إدارة المتجر بسهولة</h2>
       </div>
       <div id="admSeedBox">
-        <button onclick="seedJeePerfumes()" class="btn-gold px-3.5 py-2 rounded-xl text-xs">تفعيل التعديل ⬆️</button>
+        <button onclick="seedJeePerfumes()" class="btn-gold px-3.5 py-2 rounded-xl text-xs">تفعيل التعديل</button>
       </div>
     </div>
 
-    <!-- مساحة 1: إضافة عطر جديد بالهرم الثلاثي وصورته -->
     <div class="parchment-card rounded-3xl p-5 space-y-3 text-xs">
-      <h3 class="text-sm font-extrabold text-burgundy">1. إضافة عطر جديد للموقع ✨</h3>
+      <h3 class="text-sm font-extrabold text-burgundy">1. إضافة عطر جديد للموقع</h3>
       <input type="text" id="admPerfName" placeholder="اسم العطر (مثال: Sauvage Elixir)" class="parchment-input w-full p-3 rounded-xl font-bold">
       <div class="grid grid-cols-2 gap-2">
         <input type="number" id="admPrice50" placeholder="سعر 50ml (مثال: 850)" class="parchment-input p-3 rounded-xl">
@@ -419,7 +395,6 @@
         </select>
       </div>
 
-      <!-- مكونات الهرم الثلاثي ونسب البار -->
       <p class="font-extrabold pt-1 text-burgundy">مكونات الهرم العطري الثلاثي ونسب البار:</p>
       <div class="grid grid-cols-3 gap-2">
         <input type="text" id="admTopNotes" placeholder="الافتتاحية (ليمون، برغموت)" class="parchment-input col-span-2 p-2.5 rounded-xl">
@@ -434,7 +409,6 @@
         <input type="number" id="admBasePct" value="30" placeholder="%" class="parchment-input p-2.5 rounded-xl text-center">
       </div>
 
-      <!-- رفع صورة العطر من الموبايل أو وضع رابط -->
       <div class="space-y-1.5 pt-1">
         <label class="font-bold block">اختر صورة العطر من جهازك:</label>
         <input type="file" id="admPerfImgFile" accept="image/*" class="parchment-input w-full p-2 rounded-xl">
@@ -445,16 +419,14 @@
         + نشر العطر في المتجر
       </button>
 
-      <!-- قائمة العطور الحالية للتعديل السريع -->
       <div class="pt-3 border-t border-black/10 space-y-2">
         <p class="font-extrabold">تعديل الأسعار أو حذف عطر:</p>
         <div id="admPerfumesList" class="space-y-2"></div>
       </div>
     </div>
 
-    <!-- مساحة 2: إضافة صور آراء وتجارب العملاء -->
     <div class="parchment-card rounded-3xl p-5 space-y-3 text-xs">
-      <h3 class="text-sm font-extrabold text-burgundy">2. رفع صور آراء وتجارب العملاء 📸</h3>
+      <h3 class="text-sm font-extrabold text-burgundy">2. رفع صور آراء وتجارب العملاء</h3>
       <input type="text" id="admRevName" placeholder="اسم العميل (مثال: أحمد محمود)" class="parchment-input w-full p-2.5 rounded-xl">
       <input type="text" id="admRevComment" placeholder="تعليق قصير تحت الصورة (اختياري)" class="parchment-input w-full p-2.5 rounded-xl">
       <input type="file" id="admRevFile" accept="image/*" class="parchment-input w-full p-2 rounded-xl">
@@ -464,9 +436,8 @@
       <div id="admReviewsList" class="space-y-2 pt-2"></div>
     </div>
 
-    <!-- مساحة 3: إضافة فيديوهات التجارب -->
     <div class="parchment-card rounded-3xl p-5 space-y-3 text-xs">
-      <h3 class="text-sm font-extrabold text-burgundy">3. إضافة فيديوهات التجارب والريفيوهات 🎬</h3>
+      <h3 class="text-sm font-extrabold text-burgundy">3. إضافة فيديوهات التجارب والريفيوهات</h3>
       <input type="text" id="admVidTitle" placeholder="عنوان الفيديو (مثال: تجربة عميل لـ Bleu de Chanel)" class="parchment-input w-full p-2.5 rounded-xl">
       <input type="text" id="admVidUrl" placeholder="رابط الفيديو (YouTube / Shorts / رابط MP4 مباشر)" class="parchment-input w-full p-2.5 rounded-xl">
       <button onclick="adminAddVideo()" class="btn-burgundy w-full py-3 rounded-xl text-xs">
@@ -475,10 +446,9 @@
       <div id="admVideosList" class="space-y-2 pt-2"></div>
     </div>
 
-    <!-- مساحة 4: تعديل العروض والشريط العلوي -->
     <div class="parchment-card rounded-3xl p-5 space-y-3 text-xs">
-      <h3 class="text-sm font-extrabold text-burgundy">4. تعديل العروض في الشريط العلوي 🔥</h3>
-      <input type="text" id="admOffer1" placeholder="العرض الأول (مثال: الشحن مجاني على أي أوردر!)" class="parchment-input w-full p-2.5 rounded-xl">
+      <h3 class="text-sm font-extrabold text-burgundy">4. تعديل العروض في الشريط العلوي</h3>
+      <input type="text" id="admOffer1" placeholder="العرض الأول (مثال: الشحن مجاني على أي أوردر)" class="parchment-input w-full p-2.5 rounded-xl">
       <input type="text" id="admOffer2" placeholder="العرض الثاني (مثال: خصم 20% على باقات التوفير)" class="parchment-input w-full p-2.5 rounded-xl">
       <input type="text" id="admOffer3" placeholder="العرض الثالث (اختياري)" class="parchment-input w-full p-2.5 rounded-xl">
       <button onclick="adminSaveOffers()" class="btn-gold w-full py-3 rounded-xl text-xs">
@@ -487,24 +457,16 @@
     </div>
   </section>
 
-  <!-- ==================== الشريط السفلي العائم (Bottom Floating Dock) ==================== -->
+  <!-- ==================== الشريط السفلي العائم ==================== -->
   <nav class="fixed bottom-3 inset-x-3 z-40">
-    <div class="jee-bottom-dock max-w-xl mx-auto rounded-3xl px-4 py-2.5 flex justify-between items-center text-[11px] font-extrabold">
-      <button onclick="switchPage('home')" class="flex flex-col items-center gap-0.5 hover:text-burgundy">
-        <span class="text-base">🧴</span><span>العطور</span>
-      </button>
-      <button onclick="openSearchModal()" class="flex flex-col items-center gap-0.5 hover:text-burgundy">
-        <span class="text-base">🔍</span><span>بحث</span>
-      </button>
-      <button onclick="switchPage('quiz')" class="flex flex-col items-center gap-0.5 text-burgundy">
-        <span class="text-base">🎯</span><span>اعرف ذوقك</span>
-      </button>
-      <button onclick="switchPage('library')" class="flex flex-col items-center gap-0.5 hover:text-burgundy">
-        <span class="text-base">📚</span><span>مكتبتي</span>
-      </button>
-      <button onclick="openCartModal()" class="relative flex flex-col items-center gap-0.5 hover:text-burgundy">
-        <span class="text-base">🛍️</span><span>السلة</span>
-        <span id="dockCartBadge" class="hidden absolute -top-1 -right-2 bg-[#5A0E19] text-white text-[9px] w-4 h-4 rounded-full flex items-center justify-center font-en">0</span>
+    <div class="jee-bottom-dock max-w-xl mx-auto rounded-3xl px-4 py-3 flex justify-between items-center text-xs font-extrabold">
+      <button onclick="switchPage('home')" class="hover:text-burgundy">العطور</button>
+      <button onclick="openSearchModal()" class="hover:text-burgundy">بحث</button>
+      <button onclick="switchPage('quiz')" class="text-burgundy">اعرف ذوقك</button>
+      <button onclick="switchPage('library')" class="hover:text-burgundy">مكتبتي</button>
+      <button onclick="openCartModal()" class="relative hover:text-burgundy">
+        <span>السلة</span>
+        <span id="dockCartBadge" class="hidden absolute -top-2.5 -right-3 bg-[#5A0E19] text-white text-[9px] w-4 h-4 rounded-full flex items-center justify-center font-en">0</span>
       </button>
     </div>
   </nav>
@@ -513,7 +475,7 @@
   <div id="searchModal" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-start justify-center p-4 pt-16">
     <div class="parchment-card w-full max-w-md rounded-3xl p-5 space-y-3">
       <div class="flex justify-between items-center">
-        <h3 class="text-sm font-extrabold text-burgundy">ابحث عن عطرك المفضل 🔍</h3>
+        <h3 class="text-sm font-extrabold text-burgundy">ابحث عن عطرك المفضل</h3>
         <button onclick="document.getElementById('searchModal').classList.add('hidden')" class="font-bold">✕</button>
       </div>
       <input type="text" id="quickSearchInput" oninput="runQuickSearch(this.value)" placeholder="اكتب اسم العطر أو المكون (مثال: عود، فانيليا، Bleu)..." class="parchment-input w-full p-3 rounded-xl text-xs">
@@ -525,7 +487,7 @@
   <div id="cartModal" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
     <div class="parchment-card w-full max-w-md rounded-3xl p-5 space-y-4">
       <div class="flex justify-between items-center pb-2 border-b border-black/10">
-        <h3 class="text-base font-extrabold text-burgundy">سلة مشتريات JEE 🛍️</h3>
+        <h3 class="text-base font-extrabold text-burgundy">سلة مشتريات JEE</h3>
         <button onclick="document.getElementById('cartModal').classList.add('hidden')" class="font-bold">✕</button>
       </div>
       <div id="cartItemsContainer" class="space-y-2 max-h-52 overflow-y-auto text-xs"></div>
@@ -534,11 +496,11 @@
         <input type="tel" id="orderCustPhone" placeholder="رقم الموبايل / واتساب" class="parchment-input w-full p-2.5 rounded-xl">
         <input type="text" id="orderCustAddress" placeholder="المحافظة والعنوان بالتفصيل" class="parchment-input w-full p-2.5 rounded-xl">
         <div class="flex justify-between font-extrabold text-sm pt-1">
-          <span>الإجمالي (شحن مجاني 🚚):</span>
+          <span>الإجمالي (شحن مجاني):</span>
           <span id="cartTotalPrice" class="text-burgundy font-en">0 LE</span>
         </div>
         <button onclick="submitPerfumeOrder()" class="btn-burgundy w-full py-3.5 rounded-2xl text-sm">
-          تأكيد الأوردر الآن ✨
+          تأكيد الأوردر الآن
         </button>
       </div>
     </div>
@@ -568,7 +530,6 @@
     import { getAuth, signInWithEmailAndPassword, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
     import { initJeeCMS } from "./jee-cms.js";
 
-    // ضع إعدادات مشروع Firebase الخاص بـ JEE Perfumes هنا
     const firebaseConfig = {
       apiKey: "AIzaSyA6XF8cHhJGdKNemebYNdQoJVMy3Ektphw",
       authDomain: "smart-cafe-df364.firebaseapp.com",
@@ -582,13 +543,11 @@
     const db = getFirestore(app);
     const auth = getAuth(app);
 
-    // إيميلات الأدمن المصرح ليهم بإضافة العطور والصور والفيديوهات والعروض
     const ADMIN_EMAILS = [
       "abdallahadamyahoo@gmail.com",
       "admin@jeeperfumes.com"
     ];
 
-    // العطور الافتراضية لحد ما الأدمن يضيف عطوره
     let PERFUMES = [
       {
         id: 1,
@@ -641,8 +600,8 @@
     ];
 
     let OFFERS = [
-      "اطلب دلوقتي 🚚 الشحن علينا.. على أي أوردر!",
-      "جودة هاي كوبي إسباني.. تجربة تستاهل!",
+      "اطلب دلوقتي - الشحن علينا على أي أوردر",
+      "جودة هاي كوبي إسباني.. تجربة تستاهل",
       "اطلب وإنت مطمّن • لو فيه مشكلة في الإزازة، بنبدّلهالك خلال 72 ساعة"
     ];
 
@@ -654,7 +613,6 @@
     let library = JSON.parse(localStorage.getItem("jee_library") || "[]");
     let currentLang = "ar";
 
-    // تشغيل CMS الأدمن والتحديث اللحظي
     initJeeCMS(app, auth, PERFUMES, ({ perfumes, reviews, videos, offers }) => {
       PERFUMES = perfumes;
       OFFERS = offers;
@@ -665,7 +623,6 @@
       renderPublicVideos(videos);
     });
 
-    // شريط العروض
     window.nextOffer = () => {
       offerIdx = (offerIdx + 1) % OFFERS.length;
       document.getElementById("announcementText").textContent = OFFERS[offerIdx];
@@ -676,7 +633,6 @@
     };
     setInterval(window.nextOffer, 4500);
 
-    // التنقل بين الصفحات
     window.switchPage = (page) => {
       if (page === "admin") {
         const u = auth.currentUser;
@@ -693,7 +649,6 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     };
 
-    // السلايدر التفاعلي الرئيسي
     function renderShowcase() {
       const p = PERFUMES[showcaseIdx];
       if (!p) return;
@@ -727,7 +682,6 @@
       addToCart(p, selectedShowcaseSize);
     };
 
-    // فتح صفحة تفاصيل العطر بالمسرح التفاعلي
     window.openCurrentPerfumeDetails = () => openPerfumeDetails(PERFUMES[showcaseIdx]);
     window.openPerfumeDetails = (p) => {
       activeDetailPerfume = p;
@@ -757,7 +711,6 @@
 
     window.addDetailPerfumeToCart = (size) => addToCart(activeDetailPerfume, size);
 
-    // رسم شبكة العطور
     window.filterAndGo = (cat) => {
       switchPage("home");
       document.getElementById("catalogFilterSelect").value = cat;
@@ -791,7 +744,6 @@
     window.openPerfumeByIndex = (i) => openPerfumeDetails(PERFUMES[i]);
     window.quickAddByIndex = (i) => addToCart(PERFUMES[i], "100ml");
 
-    // رسم معرض صور العملاء والفيديوهات
     function renderPublicReviews(reviews) {
       if (!reviews || reviews.length === 0) return;
       document.getElementById("publicReviewsGrid").innerHTML = reviews.map(r => `
@@ -808,7 +760,7 @@
     function renderPublicVideos(videos) {
       const grid = document.getElementById("publicVideosGrid");
       if (!videos || videos.length === 0) {
-        grid.innerHTML = '<p class="text-xs opacity-60">سيتم إضافة فيديوهات التجارب قريباً 🎬</p>';
+        grid.innerHTML = '<p class="text-xs opacity-60">سيتم إضافة فيديوهات التجارب قريباً</p>';
         return;
       }
       grid.innerHTML = videos.map(v => `
@@ -822,14 +774,13 @@
       `).join("");
     }
 
-    // السلة وإرسال الأوردر
     function addToCart(p, size) {
       const price = p.prices[size] || 1400;
       cart.push({ name: p.name, size, price });
       const badge = document.getElementById("dockCartBadge");
       badge.textContent = cart.length;
       badge.classList.remove("hidden");
-      alert(`تمت إضافة ${p.name} (${size}) للسلة 🛍️`);
+      alert(`تمت إضافة ${p.name} (${size}) للسلة`);
     }
 
     window.openCartModal = () => {
@@ -876,10 +827,9 @@
       cart = [];
       document.getElementById("dockCartBadge").classList.add("hidden");
       document.getElementById("cartModal").classList.add("hidden");
-      alert("تم استلام أوردرك بنجاح! فريق JEE هيتواصل معاك فوراً 👑");
+      alert("تم استلام أوردرك بنجاح! فريق JEE هيتواصل معاك فوراً");
     };
 
-    // البحث السريع
     window.openSearchModal = () => {
       document.getElementById("searchModal").classList.remove("hidden");
       runQuickSearch("");
@@ -895,7 +845,6 @@
       `).join("");
     };
 
-    // كويز اعرف ذوقك
     window.runScentMatch = () => {
       const g = document.getElementById("quizGender").value;
       const s = document.getElementById("quizSeason").value;
@@ -905,22 +854,21 @@
       box.innerHTML = `
         <p class="font-extrabold text-burgundy">أنسب عطر لشخصيتك هو:</p>
         <p class="font-luxury text-base font-extrabold">${match.name}</p>
-        <button onclick="openPerfumeByIndex(${PERFUMES.indexOf(match)})" class="btn-gold px-5 py-2 rounded-xl text-xs mt-1">استكشف الهرم العطري ✨</button>
+        <button onclick="openPerfumeByIndex(${PERFUMES.indexOf(match)})" class="btn-gold px-5 py-2 rounded-xl text-xs mt-1">استكشف الهرم العطري</button>
       `;
     };
 
-    // مكتبتي العطرية
     window.saveToMyLibrary = () => {
       if (!library.some(x => x.name === activeDetailPerfume.name)) {
         library.push(activeDetailPerfume);
         localStorage.setItem("jee_library", JSON.stringify(library));
       }
-      alert("تم حفظ العطر في مكتبتك العطرية ❤️");
+      alert("تم حفظ العطر في مكتبتك العطرية");
     };
     function renderLibrary() {
       const box = document.getElementById("myLibraryList");
       box.innerHTML = library.length === 0
-        ? '<p class="col-span-2 text-xs opacity-65 text-center py-8">مكتبتك فارغة حالياً.. احفظ عطورك المفضلة بالضغط على ❤️</p>'
+        ? '<p class="col-span-2 text-xs opacity-65 text-center py-8">مكتبتك فارغة حالياً.. احفظ عطورك المفضلة من صفحة العطر</p>'
         : library.map(p => `
           <div class="espresso-card rounded-2xl p-3 space-y-2">
             <img src="${p.image}" class="w-full h-32 object-cover rounded-xl" />
@@ -929,7 +877,6 @@
         `).join("");
     }
 
-    // تبديل اللغة (AR / EN / ES)
     window.cycleLanguage = () => {
       const order = ["ar", "en", "es"];
       const next = order[(order.indexOf(currentLang) + 1) % order.length];
@@ -942,7 +889,6 @@
       document.getElementById("langPillBtn").textContent = lang.toUpperCase();
     };
 
-    // تسجيل الدخول وصلاحيات الأدمن
     window.openLoginModal = () => document.getElementById("loginModal").classList.remove("hidden");
     window.loginWithEmail = async () => {
       try {
