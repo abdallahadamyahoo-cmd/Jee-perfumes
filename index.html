@@ -220,7 +220,7 @@
 
   </main>
 
-  <!-- ==================== 2. صفحة تفاصيل العطر بالأنيميشن الثلاثي وبار المكونات ==================== -->
+  <!-- ==================== 2. صفحة تفاصيل العطر بالمسرح التفاعلي وبار المكونات ==================== -->
   <section id="perfumeDetailView" class="hidden max-w-2xl mx-auto px-4 pt-5 space-y-6">
     <button onclick="switchPage('home')" class="btn-espresso-outline px-4 py-2 rounded-full text-xs font-bold">
       → العودة للعطور
@@ -241,82 +241,91 @@
       </div>
     </div>
 
-    <!-- بار مكونات العطر ونسب الثبات والفوحان -->
-    <div class="parchment-card rounded-3xl p-5 space-y-4">
-      <h3 class="text-sm font-extrabold text-burgundy">تحليل تركيبة العطر والأداء 📊</h3>
-
-      <div class="space-y-3 text-xs font-bold">
-        <div>
-          <div class="flex justify-between mb-1"><span>نوتات الافتتاحية (Top)</span><span id="barTopPct" class="font-en">30%</span></div>
-          <div class="w-full h-2.5 bg-black/10 rounded-full overflow-hidden">
-            <div id="barTopFill" class="scent-bar-fill h-full bg-[#C59B47] rounded-full" data-width="30%"></div>
-          </div>
-        </div>
-        <div>
-          <div class="flex justify-between mb-1"><span>نوتات القلب (Heart)</span><span id="barHeartPct" class="font-en">40%</span></div>
-          <div class="w-full h-2.5 bg-black/10 rounded-full overflow-hidden">
-            <div id="barHeartFill" class="scent-bar-fill h-full bg-[#5A0E19] rounded-full" data-width="40%"></div>
-          </div>
-        </div>
-        <div>
-          <div class="flex justify-between mb-1"><span>نوتات القاعدة (Base)</span><span id="barBasePct" class="font-en">30%</span></div>
-          <div class="w-full h-2.5 bg-black/10 rounded-full overflow-hidden">
-            <div id="barBaseFill" class="scent-bar-fill h-full bg-[#1E1510] rounded-full" data-width="30%"></div>
-          </div>
-        </div>
-        <div class="grid grid-cols-2 gap-3 pt-2 border-t border-black/10">
-          <div>
-            <div class="flex justify-between mb-1"><span>الثبات (Longevity)</span><span>92%</span></div>
-            <div class="w-full h-2 bg-black/10 rounded-full overflow-hidden">
-              <div class="scent-bar-fill h-full bg-emerald-700" data-width="92%"></div>
+    <!-- المسرح التفاعلي للهرم العطري بالمقاومة (Sticky Scroll-Scrubbing Stage) -->
+    <div id="pyramidScrollTrack" class="pyramid-scroll-track">
+      <div class="pyramid-sticky-stage espresso-card rounded-3xl p-5 border border-[#C59B47]/40">
+        
+        <!-- شريط التقدم والمقاومة العلوي -->
+        <div class="space-y-2 z-10">
+          <div class="flex justify-between items-center text-[11px] font-extrabold">
+            <span id="pyramidStepLabel" class="text-gold">01 / 03 • الافتتاحية (Top Notes)</span>
+            <div class="flex items-center gap-2">
+              <span id="dotStage1" class="scent-step-dot active w-2 h-2 rounded-full bg-white/30"></span>
+              <span id="dotStage2" class="scent-step-dot w-2 h-2 rounded-full bg-white/30"></span>
+              <span id="dotStage3" class="scent-step-dot w-2 h-2 rounded-full bg-white/30"></span>
             </div>
           </div>
-          <div>
-            <div class="flex justify-between mb-1"><span>الفوحان (Sillage)</span><span>88%</span></div>
-            <div class="w-full h-2 bg-black/10 rounded-full overflow-hidden">
-              <div class="scent-bar-fill h-full bg-amber-600" data-width="88%"></div>
-            </div>
+          <div class="w-full h-1 bg-white/10 rounded-full overflow-hidden">
+            <div id="pyramidScrollProgress" class="h-full bg-[#C59B47] transition-all duration-75" style="width: 5%;"></div>
           </div>
         </div>
-      </div>
-    </div>
 
-    <!-- الأنيميشن الثلاثي للهرم العطري (ينشط عند النزول بالسكرول) -->
-    <div class="space-y-4 py-2">
-      <div class="text-center space-y-1">
-        <span class="text-[10px] tracking-[0.25em] text-gold uppercase font-bold">OLFACTORY PYRAMID</span>
-        <h3 class="text-lg font-extrabold">رحلة العطر على بشرتك</h3>
-        <p class="text-xs opacity-70">انزل لأسفل لاكتشاف تدرج النوتات العطرية</p>
-      </div>
+        <!-- منطقة الطبقات المتداخلة (تتبدل بالمقاومة مع السكرول) -->
+        <div class="relative flex-1 my-3">
+          
+          <!-- الطبقة 1: الافتتاحية -->
+          <div id="stageCardTop" class="scent-layer-card is-active text-center px-3 space-y-3">
+            <div class="w-14 h-14 mx-auto rounded-full bg-[#C59B47]/15 border border-[#C59B47] flex items-center justify-center text-2xl">✨</div>
+            <span class="text-[10px] tracking-[0.25em] text-gold uppercase font-bold block">TOP NOTES • أول 15 دقيقة</span>
+            <h3 id="pyramidTopNotes" class="text-xl sm:text-2xl font-extrabold text-[#F6F0E4]"></h3>
+            <p class="text-xs opacity-75 max-w-xs mx-auto leading-relaxed">
+              الانطباع الأول المنعش اللي بيخطف الانتباه من أول رشة.. اسحب لأسفل لاكتشاف قلب العطر ↓
+            </p>
+          </div>
 
-      <!-- المرحلة 1: الافتتاحية -->
-      <div class="scent-stage scent-stage-top espresso-card rounded-3xl p-5 border-r-4 border-r-[#C59B47] space-y-1.5">
-        <div class="flex justify-between items-center">
-          <span class="text-xs font-extrabold text-gold">01 • الافتتاحية (Top Notes)</span>
-          <span class="text-[11px] opacity-65">أول 15 دقيقة</span>
+          <!-- الطبقة 2: قلب العطر -->
+          <div id="stageCardHeart" class="scent-layer-card text-center px-3 space-y-3" style="opacity: 0;">
+            <div class="w-14 h-14 mx-auto rounded-full bg-[#5A0E19]/40 border border-[#e87a8a] flex items-center justify-center text-2xl">🌹</div>
+            <span class="text-[10px] tracking-[0.25em] text-[#e87a8a] uppercase font-bold block">HEART NOTES • من ساعة لـ 4 ساعات</span>
+            <h3 id="pyramidHeartNotes" class="text-xl sm:text-2xl font-extrabold text-[#F6F0E4]"></h3>
+            <p class="text-xs opacity-75 max-w-xs mx-auto leading-relaxed">
+              شخصية العطر الحقيقية وروحه المتوازنة اللي بتتفاعل مع حرارة بشرتك.. كمل نزول للقاعدة ↓
+            </p>
+          </div>
+
+          <!-- الطبقة 3: القاعدة + بار المكونات -->
+          <div id="stageCardBase" class="scent-layer-card px-2 space-y-3" style="opacity: 0;">
+            <div class="text-center space-y-1">
+              <span class="text-[10px] tracking-[0.25em] text-gold uppercase font-bold">BASE NOTES • ثبات +12 ساعة</span>
+              <h3 id="pyramidBaseNotes" class="text-lg sm:text-xl font-extrabold text-[#F6F0E4]"></h3>
+            </div>
+
+            <!-- بارات التركيبة والثبات -->
+            <div class="parchment-card rounded-2xl p-4 space-y-2.5 text-[11px] font-extrabold">
+              <div>
+                <div class="flex justify-between mb-1"><span>الافتتاحية (Top)</span><span id="barTopPct" class="font-en">30%</span></div>
+                <div class="w-full h-2 bg-black/10 rounded-full overflow-hidden">
+                  <div id="barTopFill" class="scent-bar-fill h-full bg-[#C59B47]" data-width="30%"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between mb-1"><span>قلب العطر (Heart)</span><span id="barHeartPct" class="font-en">40%</span></div>
+                <div class="w-full h-2 bg-black/10 rounded-full overflow-hidden">
+                  <div id="barHeartFill" class="scent-bar-fill h-full bg-[#5A0E19]" data-width="40%"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between mb-1"><span>القاعدة (Base)</span><span id="barBasePct" class="font-en">30%</span></div>
+                <div class="w-full h-2 bg-black/10 rounded-full overflow-hidden">
+                  <div id="barBaseFill" class="scent-bar-fill h-full bg-[#1E1510]" data-width="30%"></div>
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-2 pt-1.5 border-t border-black/10">
+                <div>
+                  <div class="flex justify-between mb-1"><span>الثبات</span><span>92%</span></div>
+                  <div class="w-full h-1.5 bg-black/10 rounded-full overflow-hidden"><div class="scent-bar-fill h-full bg-emerald-700" data-width="92%"></div></div>
+                </div>
+                <div>
+                  <div class="flex justify-between mb-1"><span>الفوحان</span><span>88%</span></div>
+                  <div class="w-full h-1.5 bg-black/10 rounded-full overflow-hidden"><div class="scent-bar-fill h-full bg-amber-600" data-width="88%"></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
         </div>
-        <p id="pyramidTopNotes" class="text-base font-extrabold"></p>
-        <p class="text-xs opacity-75">الانطباع الأول المنعش اللي بيخطف الانتباه من أول رشة.</p>
-      </div>
 
-      <!-- المرحلة 2: قلب العطر -->
-      <div class="scent-stage scent-stage-heart espresso-card rounded-3xl p-5 border-r-4 border-r-[#9e2a3b] space-y-1.5">
-        <div class="flex justify-between items-center">
-          <span class="text-xs font-extrabold text-[#e87a8a]">02 • قلب العطر (Heart Notes)</span>
-          <span class="text-[11px] opacity-65">من ساعة إلى 4 ساعات</span>
-        </div>
-        <p id="pyramidHeartNotes" class="text-base font-extrabold"></p>
-        <p class="text-xs opacity-75">شخصية العطر الحقيقية وروحه المتوازنة اللي بتستقر مع حرارة الجسم.</p>
-      </div>
-
-      <!-- المرحلة 3: القاعدة -->
-      <div class="scent-stage scent-stage-base espresso-card rounded-3xl p-5 border-r-4 border-r-[#F6F0E4] space-y-1.5">
-        <div class="flex justify-between items-center">
-          <span class="text-xs font-extrabold text-[#F6F0E4]">03 • القاعدة العطرية (Base Notes)</span>
-          <span class="text-[11px] opacity-65">ثبات يدوم +12 ساعة</span>
-        </div>
-        <p id="pyramidBaseNotes" class="text-base font-extrabold"></p>
-        <p class="text-xs opacity-75">العمق الدافئ والأثر الملكي اللي بيفضل في المكان والملابس.</p>
+        <p class="text-[10px] text-center opacity-55 z-10">اسحب لأسفل ببطء لتجربة تدرج النوتات العطرية ↕️</p>
       </div>
     </div>
   </section>
@@ -718,7 +727,7 @@
       addToCart(p, selectedShowcaseSize);
     };
 
-    // فتح صفحة تفاصيل العطر بالأنيميشن الثلاثي
+    // فتح صفحة تفاصيل العطر بالمسرح التفاعلي
     window.openCurrentPerfumeDetails = () => openPerfumeDetails(PERFUMES[showcaseIdx]);
     window.openPerfumeDetails = (p) => {
       activeDetailPerfume = p;
@@ -760,7 +769,7 @@
     function renderCatalog(cat) {
       const filtered = cat === "all" ? PERFUMES : PERFUMES.filter(p => p.gender === cat || p.season === cat || p.collectionTag === cat);
       const grid = document.getElementById("perfumesGrid");
-      grid.innerHTML = filtered.map((p, idx) => `
+      grid.innerHTML = filtered.map((p) => `
         <div class="espresso-card rounded-2xl overflow-hidden flex flex-col justify-between">
           <div onclick="openPerfumeByIndex(${PERFUMES.indexOf(p)})" class="cursor-pointer">
             <img src="${p.image}" class="w-full h-36 object-cover" />
